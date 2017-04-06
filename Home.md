@@ -16,3 +16,5 @@ This document is split into:
 - [System Environment](System-Environment)
 - [Configuration](Configuration)
 - [Database](Database) 
+- [HowTo Guides](HowTo-Guides)
+
