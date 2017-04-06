@@ -126,12 +126,12 @@ First, connect to the `troupe` database and list the active schedules:
 SELECT * FROM schedule WHERE expires > now();
 ```
 
-Locate the `ref` value of the schedule you are interested in and replace `XXX` below with that value:
+Locate the `ref` value of the schedule you are interested in and replace `XXX` below with that value. To change the the forecast so domain 1 goes for 7 days and domain 2 and all subsequent domains go for 72 hours, do:
 
 ```sql
 BEGIN;
 UPDATE schedule
-SET period_length='{2 days, 2 days}'
+SET period_length='{7 days, 72 ours}'
 WHERE ref='XXX';
 
 SELECT * 
