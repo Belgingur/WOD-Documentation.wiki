@@ -9,9 +9,8 @@ Our core expertise is in downscaling and optimizing weather forecasts according 
 proprietary technology to improve the efficiency and scalability of forecast computation resulting in greater flexibility and responsiveness for a range of applications. Our team of experts has many years of experience collaborating with leading international meteorological organizations in meteorological research
 and development.
 
-# Chapters
+# Sections
 
-This document is split into:
 - [System Description](System-Description)
 - [System Environment](System-Environment)
 - [Configuration](Configuration)
