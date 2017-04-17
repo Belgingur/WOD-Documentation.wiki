@@ -70,25 +70,12 @@ argument limits the number of cores assigned to each forecast run.
 
 # Triggers
 
-The WOD system’s interaction with external systems is described in Figure 4.
-Figure 4: The WOD system’s API handles communications with external web clients. These
-can both be used to visualize weather charts created by the Plotter or to launch new
-types of forecasts. In that case, the API informs the Conductor about the new job,
-which in turn notifies a Plotter to run the forecast. The Conductor also delivers
-information on job process to the RabbitMQ. The RabbiMQ informs the Trigger on
-job progress. The Trigger can then be used to execute specific post-processing taks,
-e.g. extracting a set of point forecasts from chosen forecasts. The Trigger in turn
-sends messages to the RabbitMQ on it’s progress, this can in turn create a new set of
-triggers sent back to the Trigger (e.g. converting the format of the point forecasts
-from csv files to xml files).
-The Triggers are connected by a RabbitMQ message bus and can be run remotely.
-The Triggers are unable to interfere with core system processing of the WOD
-system. If the Trigger goes down the messages queue up. The Trigger run custom
-post-processing jobs once a specific Job is done. These can e.g. be specialized plots,
-point forecasts or customized output used as input for other decision support
-software, e.g. in the renewable industry, be it hydro or wind. The Trigger can also
-be used to trigger another job once it has completed a specific task. Importantly,
-the Trigger can give external (i.e. as not part of the WOD system) post-processing
+[[img/System-Description_triggers.png]]
+
+> *The WOD system’s interaction with external systems is described in Figure 4. Figure 4: The WOD system’s API handles communications with external web clients. These can both be used to visualize weather charts created by the Plotter or to launch new types of forecasts. In that case, the API informs the Conductor about the new job, which in turn notifies a Plotter to run the forecast. The Conductor also delivers information on job process to the RabbitMQ. The RabbiMQ informs the Trigger on job progress. The Trigger can then be used to execute specific post-processing taks, e.g. extracting a set of point forecasts from chosen forecasts. The Trigger in turn sends messages to the RabbitMQ on it’s progress, this can in turn create a new set of triggers sent back to the Trigger (e.g. converting the format of the point forecasts from csv files to xml files).*
+
+The Triggers are connected by a RabbitMQ message bus and can be run remotely. The Triggers are unable to interfere with core system processing of the WOD system. If the Trigger goes down the messages queue up. The Trigger run custom post-processing jobs once a specific Job is done. These can e.g. be specialized plots,
+point forecasts or customized output used as input for other decision support software, e.g. in the renewable industry, be it hydro or wind. The Trigger can also be used to trigger another job once it has completed a specific task. Importantly, the Trigger can give external (i.e. as not part of the WOD system) post-processing
 software access to model output.
 
 # Job life cycle
