@@ -5,10 +5,12 @@ A list of useful WOD SQL commands is given in the User Manual part of this docum
 The main database tables are depicted in Figure 3, a more detailed meaning of
 each column is given in the text.
 
-**TODO: Figure 3. Schematic of the WOD meta-data database.** 
+[[img/Database_schematic.png]] 
 
-*In general, the top-level ID-numbers are cascaded down the hierarchy. The unique ID-number of the Schedule becomes the sch_id (or schedule_id) of the corresponding Job. This Job in turn has an ID-number that becomes the job_id number of it’s corresponding Domain. Again, the Domain has a unique ID-number that becomes the dom_id of it’s corresponding Plot_set. Note that the ID's are purely for internal database use, i.e. to link together various database transactions. See text for further description of individual columns
-of the database.*
+> *Schematic of the WOD Database*
+
+In general, the top-level ID-numbers are cascaded down the hierarchy. The unique ID-number of the Schedule becomes the sch_id (or schedule_id) of the corresponding Job. This Job in turn has an ID-number that becomes the job_id number of it’s corresponding Domain. Again, the Domain has a unique ID-number that becomes the dom_id of it’s corresponding Plot_set. Note that the ID's are purely for internal database use, i.e. to link together various database transactions. See text for further description of individual columns
+of the database.
 
 # Tables
 
