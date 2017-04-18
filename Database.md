@@ -1,4 +1,4 @@
-The production WOD database is named wod and is hosted on the virtual machine named service. To log on to the database do `psql –h service.DOMAIN.?? –U wod where DOMAIN.??` is the domain name and ending of the virtual machine service. A similar connection can also be created in e.g. [pgAdmin3[(http://www.pgadmin.org/).
+The production WOD database is named wod and is hosted on the virtual machine named service. To log on to the database do `psql -h service.DOMAIN.?? -U wod where DOMAIN.??` is the domain name and ending of the virtual machine service. A similar connection can also be created in e.g. [pgAdmin3[(http://www.pgadmin.org/).
 
 A list of useful WOD SQL commands is given in the User Manual part of this document.
 
