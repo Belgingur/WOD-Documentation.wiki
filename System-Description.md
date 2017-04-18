@@ -1,4 +1,4 @@
-The backbone of the ISOR-Belgingur forecasting system (called Weather On Demand, WOD for short) is the [WRF-Chem atmospheric model](http://ruc.noaa.gov/wrf/WG11), with a number of in-house customizations. Initial and boundary data are taken from the [Global Forecasting System (GFS)](http://www.emc.ncep.noaa.gov/index.php?branch=GFS) operated by the [National Oceanic and Atmospheric Administration (NOAA)](http://www.noaa.gov) in USA. Operational forecasts use cycling of a number of parameters, mainly deep soil and surface fields. This is done to minimize spin-up effects and to ensure proper book-keeping of hydrological fields such as snow accumulation and runoff, as well as the constituents of various chemical parameters.
+The [ISOR](http://isor.is/)-[Belgingur](http://belgingur.eu) forecasting system is called Weather On Demand, or WOD for short. It is built around the [WRF-Chem atmospheric model](http://ruc.noaa.gov/wrf/WG11), with a number of in-house customizations. Initial and boundary data are taken from the [Global Forecasting System (GFS)](http://www.emc.ncep.noaa.gov/index.php?branch=GFS) operated by the [National Oceanic and Atmospheric Administration (NOAA)](http://www.noaa.gov) in USA. Operational forecasts use cycling of a number of parameters, mainly deep soil and surface fields. This is done to minimize spin-up effects and to ensure proper book-keeping of hydrological fields such as snow accumulation and runoff, as well as the constituents of various chemical parameters.
 
 The WOD system can be used to create conventional short- to medium-range weather forecasts for any location on the globe. The WOD system can also be used for air quality purposes (e.g. dispersion forecasts from volcanic eruptions) and as a tool to provide input to other modelling systems, such as hydrological models. A
 wide variety of post-processing options are also available, making WOD an ideal tool for creating highly customized output that can be tailored to the specific needs of individual end-users.
@@ -143,16 +143,16 @@ The figure above shows database relation diagram combined with a timeline:
 - Discs are Task entities and the red lines show their lifetime along the time axis from creation to completion.
  
 In the figure, time runs from left to right and the processes are as follows:
-1. **Prototype Created:** A prototype Job was created through the API at some time in the past.
-1. **Schedule Created:** A Schedule entry was created through the API to regularly re-run the prototype Job.
-1. **Schedule Triggered:**
+- **Prototype Created:** A prototype Job was created through the API at some time in the past.
+- **Schedule Created:** A Schedule entry was created through the API to regularly re-run the prototype Job.
+- **Schedule Triggered:**
     - **GFS Fetcher** has fetched 48 hours of data and sends a message to the
 Conductor.
     - **Conductor** sees that a Schedule record needs 48 hours of global weather
 data and clones the prototype Job with updated date fields.
     - **Condcutor** updates Schedule with the new last-triggered Job.
     - **Condcutor** sends a `submitted` message to **RabbitMQ**.
-1. **Modelling Starts:**
+- **Modelling Starts:**
     - **Conductor** creates Model Task for the Job and puts in the queue.
     - Model Task waits in queue until it reaches the front of the queue and ...
     - an idle **Modeller** requests a Model Task from **Conductor** and is assigned
@@ -160,21 +160,21 @@ the one for the Job in question.
     - **Condcutor** sends a `model-start` message to **RabbitMQ**.
     - **Modeller** starts processing the Model Task.
     - **Modeller** now works on the Model Task for a while before any useful data is output.
-1. **Model Output:**
+- **Model Output:**
     - **Modeller** writes a time step with useful data.
     - **Modeller** sends a message notifying **Conductor**.
     - **Conductor** creates a Plot Task for each PlotSet for which there is new data
 and places them in the queue.
-    - **Condcutor** sends a `model-progress.d{nn}.{nn}` message to **RabbitMQ**.
+    - **Condcutor** sends a `model-progress.d{nn}.{mm}` message to **RabbitMQ** for each domain `nn` where step `mm` has been written..
     - Each Plot Task waits in the queue until it reaches the front of the queue and
-    - an idle **Plotter** requests a Plot Task from the Conductor and is assigned the
+    - an idle **Plotter** requests a Plot Task from **Conductor** and is assigned the
 one for our Job.
-1. **MO:** The above steps are repeated until the last model output is written.
+- **MO:** The above steps are repeated until the last model output is written.
 ...
-1. **Model Done:**
+- **Model Done:**
     - **Modeller** has written the last time step and now sends a message to **Conductor** that the Model Task is completed.
     - There remain Plot Tasks to process and the **Plotters** continue to work on them and request new ones until the last one is completed
-1. **Job Done:**
+- **Job Done:**
     - **Conductor** is notified of completion of the last Plot Task and noting this, marks the Job as complete.
     - **Conductor** updated Schedule with the new last-completed Job.
     - **Condcutor** sends a `done` message to **RabbitMQ**.

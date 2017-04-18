@@ -3,60 +3,67 @@
 ## HowTo connect to the Troupe Database
 
 Many of the guidelets below require you to connect to the database. The simplest way to do that is to be a `sudo` user on the database server and run:
-```
+```bash
 sudo -u postgres psql troupe
 ```
 
+Alternatively, find the password for the `troupe` database user with `grep troupe.db.password ~saltmaster/wod.git/deploy/pillar/deployments/$(hostname -s)-secrets.sls` and then run
 
-## HowTo submit a forecast
+```bash
+psql -h localhost -U troupe
+```
 
-To create a new forecast in the WOD system it is simplest to log onto the
-`https://wod.DOMAIN.TLD/wod/api/1.0/jobs` web page. Once logged on, the user needs to and click on the horizontal Submit bar. Leave the ref box empty as the system will automatically fill it in.
+You may want to consult the [introduction to psql](http://postgresguide.com/utilities/psql.html) to use this effectively.
 
-However, put something short and sensible in the title box and choose your
-location (Lat/Lon) for the domain center. By default the forecast runs from the latest analysis so there is generally no need to fill in the start box. The format is `YYYY-MM-DDThh:mm:ss`. For testing purposes stick to short duration (i.e. length), six hours is usually sufficient.
+## HowTo submit a forecast job
+
+To create a new forecast job in the WOD system it is simplest to log onto
+`https://wod.DOMAIN.TLD/api/v1/jobs` (adjusting hostname as needed). If no users have been created, find the password for the `admin` API user with `grep admin.api.password ~saltmaster/wod.git/deploy/pillar/deployments/$(hostname -s)-secrets.sls` and use that.
  
- Finally, choose which forecast type you want to run. For a full list of available types, see the list under the `wod.git/troupe/src/data_model/job_types` directory on WOD.
+Now fill in the form next to the `Submit Job` button: 
+- `ref` leave empty as the system will automatically fill it in.
+- `title` put a short human-readable title for the new job.
+- `cen_lat`, `cen_lon` specify the center of the forecast area
+- `start` leave empty to start from the current time. Otherwise, give a date in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601): `YYYY-MM-DDThh:mm:ss`
+- `length` for testing purposes and creating prototypes for schedules, stick to short duration of six hours or so.
+- `type` Finally, choose the type of job to run. For a full list of available types run `ls -1 /wodroot/troupe/src/data_model/job_types /wodroot/job_types`.
 
-## HowTo create a routine forecast
+## HowTo schedule a routine forecast
 
-Find the Job that you want to schedule to run repeatedly on `https://wod.DOMAIN.TLD/wod/api/1.0/jobs`. Fill in the Schedule form:
-- `period_length` is theduration of the forecasts to run
-- `period_offset` is how many hours after the analysis date to creating useful data
-- `ref` a meaningful name for the schedule, consisting of alphanumeric characters, `-` and `_`.
+Routine forecasts are represented as Schedule records referencing a particular prototype Job. If you just submitted the prototype Job, you will already be at the Jobs detail page. Otherwise find the prototype Job on `https://wod.DOMAIN.TLD/wod/api/1.0/jobs` and click the link on it's `uri` value.
+
+Fill in the Schedule form:
+- `period_length` is the duration of the forecasts in hours
+- `period_offset` is how many hours after the analysis date to output useful data
+- `ref` a meaningful name for the schedule, consisting of alphanumeric characters, `-` and `_`. Examples are `isl-9`, `cpv-5-1` and `africa-9` for descriptive names.
 
 Now press the Schdule button.
 
 ## HowTo cancel a routine forecast
 
-Connect to the `troupe` database and do the following:
+[Connect to the `troupe` database](#howto-connect-to-the-troupe-database) and list the active schedules.
 
-#### List active schedules
 ```sql
-SELECT *
-FROM schedule
-WHERE expires>now();
+SELECT * FROM schedule WHERE expires > now();
 ```
 
-Note the `ref` value of the schedule you want to cancel.
-
-#### Cancel routine forecast `foo`
+Note the `ref` of the schedule that you want to modify. Replace `XXX` below with the actual `ref` value
 
 ```sql
 BEGIN;
 UPDATE schedule
 SET expires=lt_analysis
-WHERE ref='foo';
+WHERE ref='XXX';
 ```
 
 Not list the active schedules again and if it looks correct, issue `COMMIT;`
 
-## HowTo see the latest plot sets in a schedule
+## HowTo see the latest `plot_sets` in a schedule
 
-Connect to the `troupe` database and then list the active schedules.
+[Connect to the `troupe` database](#howto-connect-to-the-troupe-database) and list the active schedules.
 
 ```sql
-SELECT * from schedule where expires > now();
+SELECT * FROM schedule WHERE expires > now();
 ```
 
 Note the `ref` of the schedule that you want to modify. Replace the `XXX` below with that value.
@@ -71,20 +78,19 @@ WHERE s.ref='XXX'
 ORDER BY d.n ASC, ps.width*ps.height DESC;
 ```
 
+## HowTo delete or change `plot_sets` in WOD
 
-## HowTo delete and/or change plot_sets in WOD
+[Connect to the `troupe` database](#howto-connect-to-the-troupe-database), list the latest `plot_sets` for the schedule as above and note the `id` of the `plot_set` you want to modify. Replace the `NNN` below with that value.
 
-First, connect to the `troupe` database, list the latest plot sets for the schedule and note the `id` of the plot_set you want to modify. Replace the `NNN` below with that value.
+Once you have made any changes that you want, list the `plot_sets` again to verify that the list looks correct and then `COMMIT;`
 
-Once you have made any changes that you want, list the plot_sets again the list looks correct, and then `COMMIT;`
-
-**To Delete:**
+**To Delete `plot_sets`:**
 ```sql
 BEGIN;
 DELETE FROM plot_set WHERE id=NNN;
 ```
 
-**To Change `plot_types`:**
+**To Change `plot_sets`:**
 ```sql
 BEGIN;
 UPDATE plot_set
@@ -110,7 +116,7 @@ sudo -u troupe /wodroot/bin/in-conda troupe python \
   src/generate_plots.py --replot --plot-set PATH
 ```
 
-The changes shold now become visible on the web site (although you may need to clear the web server cache and the web client cache!) and once it looks correct, update the `schedule` to make the modified job the new prototype:
+The changes should now become visible on the web site (although you may need to clear the web server cache and the web client cache!) and once it looks correct, update the `schedule` to make the modified job the new prototype:
 
 ```sql
 UPDATE schedule
@@ -118,20 +124,20 @@ SET prototype_id=lt_job_id
 WHERE ref='XXX';
 ```
 
-## HowTo change length of schedule forecasts
+## HowTo change length of scheduled jobs
 
-First, connect to the `troupe` database and list the active schedules:
+[Connect to the `troupe` database](#howto-connect-to-the-troupe-database) and list the active schedules:
 
 ```sql
 SELECT * FROM schedule WHERE expires > now();
 ```
 
-Locate the `ref` value of the schedule you are interested in and replace `XXX` below with that value. To change the the forecast so domain 1 goes for 7 days and domain 2 and all subsequent domains go for 72 hours, do:
+Note the `ref` of the schedule you want to update. Replace the `XXX` below with that value. To change the the forecast so domain 1 goes for 7 days and domain 2 and all subsequent domains go for 72 hours, do:
 
 ```sql
 BEGIN;
 UPDATE schedule
-SET period_length='{7 days, 72 ours}'
+SET period_length='{7 days, 72 hours}'
 WHERE ref='XXX';
 
 SELECT * 
@@ -142,7 +148,7 @@ WHERE ref='XXX';
 If the changes look correct, run `COMMIT;`
 
 
-## HowTo change the recurrence rules
+## HowTo change when scheduled jobs are run
 
 ```sql
 UPDATE schedule 
@@ -154,10 +160,11 @@ WHERE ref='XXX';
 
 List active schedules, with some details about the last triggered job
 
-```
+```sql
 SELECT s.ref, s.lt_analysis, s.recurrence, s.pri_base, 
-       j.submitted-j.analysis as submit_after,
-       t.started-j.submitted as wait, t.ended-t.started as model_time
+       j.submitted-j.analysis AS submitted_after,
+       t.started-j.submitted AS model_wait, 
+       t.ended-t.started AS model_time
 FROM schedule s 
 JOIN job j ON j.id=s.lc_job_id 
 JOIN task t ON t.job_id=j.id AND t.type=4
@@ -165,14 +172,13 @@ WHERE expires > now()
 ORDER BY model_time DESC;
 ```
 
-Columns:
-- `submit_after` is the time between analysis time and job submission.
-- `wait` is how much time passed from when the job was submitted until a modeller started running the forecast.
+**Columns:**
+- `submitted_after` is the time between analysis time and job submission.
+- `model_wait` is how much time passed from when the job was submitted until a modeller started running the forecast.
 - `model_time` how long it took to run the forecast
 
-gives us the following information
-
 ## HowTo work with clients in the database
+
 
 **List current clients:**
 ```sql
@@ -180,12 +186,15 @@ SELECT * FROM client;
 ```
 
 **Delete a client/user:**
-```
+
+To delete the user with username `XXX` do:
+
+```sql
 BEGIN;
 
 DELETE 
 FROM client
-WHERE ref=’name_of_client_you_want_to_remove’;
+WHERE ref='XXX';
 
 SELECT *
 FROM client;
@@ -194,12 +203,14 @@ FROM client;
 If everything looks OK, execute `COMMIT`.
 
 **Change the password of a client/user:**
-```
+
+To change the password of user `XXX` to `NEW-PASSWPRD`
+```sql
 BEGIN;
 
 UPDATE client
-SET key=md5(‘wodsalt’||ref||’NEW-PASSWORD’)
-WHERE ref=’name_of_client_you_want_to_update’;
+SET key=md5('wodsalt'||ref||'NEW-PASSWORD')
+WHERE ref='XXX';
 
 SELECT *
 FROM client;
@@ -208,19 +219,25 @@ FROM client;
 If everything looks OK and the `key` value has changed, issue a `COMMIT;`.
 
 
-# Conductor HowTo Guides
-
-When a new forecast type has been created it is necessary to restart the WOD service on the wod virtual machine by doing sudo /etc/init/wod_restart by a user that has sudo-privileges on the machine. If it is only necessary to restart the WOD Conductor, simply do sudo restart wod_conductor, e.g. as user wod.
-
-Also, it is necessary to restart the WOD service on all modeller machines. One needs to log on to all of them and execute sudo service wod_modeller-0 restart.
-
-# Web Server HotTo Guids
+# Web Server HowTo Guides
 
 ## HowTo clean the web-server cache
 
 Run `/wodroot/bin/nginx_clear_cache`
 
 # Job Types HowTo Guides
+
+## HowTo apply changes to `job_types`
+
+When `job_types` have been created or renamed, it is necessary to restart the WOD service Conductor and APIs with
+```bash
+sudo systemctl restart wod_troupe_conductor wod_troupe_api_v2
+```
+To avoid a job of the new type failing initially and having to be automaticaly retried, you need to restart the WOD modeller on all modeller machines. Note however that this may interrupt running model runs which will then have to be automatically restarted. Do this with:
+
+```bash
+sudo salt '*' cmd.run 'systemctl restart wod_troupe_modeller-*'
+```
 
 ## HowTo create a job_type
 
@@ -244,23 +261,19 @@ We also have access to the special `per_dom` function which takes a list of valu
 
 More information regarding run-time IO options of the WRF model can be [found on the UCAR servers](http://www2.mmm.ucar.edu/wrf/users/docs/user_guide_V3/users_guide_chap5.htm#Phys).
 
-To create a new forecast type it is simplest to copy an existing job_type
-directory and modify it to fit ones specific needs. Once a new forecast type has been created it is necessary to restart the WOD
-service on the WOD machine:
-```bash
-sudo /etc/init/wod_restart
-```
-by a user that has true sudo-privileges, e.g. user sysop. If it is only necessary to restart the WOD Conductor, simply do `sudo restart wod_conductor`, e.g. as user wod.
+To create a new forecast type it is simplest to copy an existing `job_type`
+directory and modify it to fit ones specific needs. Finally, [restart troupe processes](howto-apply-changes-to-job_types).
 
-## HowTo change job_type name in WOD
+## HowTo change `job_type` name in WOD
 
-To change a job type name In `wod.git/troupe/src/data_model/job_types do:
+To change the name of a `job_type`, do::
 ```bash
-git mv OLDNAME NEWNAME
-git commit -m "Renamed OLDNAME job_type to NEWNAME"
+cd /wodroot/job_types
+mv OLDNAME NEWNAME
 ```
 
-Then redeploy. While that is running, log on to the `troupe` database and do
+Then [connect to the `troupe` database](#howto-connect-to-the-troupe-database) and:
+
 ```sql
 SELECT count(*)
 FROM job
@@ -270,11 +283,13 @@ BEGIN;
 UPDATE job set type='NEWNAME' where type='OLDNAME' ;
 ```
 
+Finally, restart processes as described above.
+
 # Plotting HowTo Guides
 
 
 It is possible to use the plot part of the WOD environment in command line mode. The following example works for `wod_dev@sindri.belgingur.is`:
-```
+```bash
 cd git
 . activate wod
 plotter/generate_plots.py --help
@@ -321,7 +336,7 @@ Running PointForecast/point_forecast.py --help will print the available paramete
   
 ### Step-by-step instructions of configuring point forecast generation and setting it up within a trigger rule.
 
-1. Preparing your environment
+- Preparing your environment
 If you haven't used anything from the WeatherHills system before, you have to make
 sure it is properly set up. All you need is a virtual environment called weather_hills, that
 should be available in a path similar to ~/anaconda/envs/weather_hills.
@@ -329,7 +344,7 @@ should be available in a path similar to ~/anaconda/envs/weather_hills.
 - Create your file with metadata about places you want your forecasts for. Make "ref"
 values contain a common prefix indicating your country/organization. Save it as
 locations.yml. The format of the file should be according to the example:
-  ```
+  ```yaml
   - {id: 1, lat: 40.2, lon: 17.4, name: Capital City, ref: my.capital}
   - {id: 2, lat: 40.23, lon: 17.48, name: Seaside, ref: my.seaside}
   - {id: 3, lat: 40.27, lon: 17.52, name: Highlands, ref: my.highlands}
@@ -337,19 +352,19 @@ locations.yml. The format of the file should be according to the example:
   ```
 
 - Create your config file (call it pf_config.yml), with the following fields:
-  ```
+  ```yaml
   # where you want your point forecasts to be stored
-  store_dir = 'path/to/your/data' 
+  store_dir: 'path/to/your/data' 
 
   # Generate forecasts for all points whose `ref` startins with `vi.is.` 
-  poi = 'vi.is.%'
+  poi: 'vi.is.%'
 
   # path to the file describing station created metadata you
-  poi_metadata = 'locations.yml'  
+  poi_metadata: 'locations.yml'  
   ```
   
 - You can now activate your virtual environment and call point forecast script with these commands:
-  ```
+  ```bash
   . activate weather_hills
   python [path_to_WeatherHills]/PointForecast/point_forecast.py 
     --config pf_config.yml
@@ -362,7 +377,7 @@ locations.yml. The format of the file should be according to the example:
 
 - Ensuring the directory structure Create a directory that you will use to run the point forecast script. Create symbolic link called 'input' to the directory where the results of your jobs are stored. Create a directory called 'output' where you will collect your point forecasts. Put your pf_config.yml and poi.yml files in this directory. It is worth to add/edit the following entries to your config file content:
 
-  ```
+  ```yaml
   # To create a folder for each analysis and within it a file fore each point
   output_template: '{analysis_date:%Y-%m-%dT%H:%M:%S}/pf-{ref}.csv'
 
@@ -371,7 +386,7 @@ locations.yml. The format of the file should be according to the example:
   ```
     
 - Adding a trigger rule for point forecast generation: analogously to other rules in your trigger setup file. It is handy and keeps your trigger config clean to create a shell script running the command and call this script within the trigger rule.
-  ```
+  ```yaml
   # you can change this name to something more meaningful
   point-forecast:
 
@@ -395,7 +410,7 @@ locations.yml. The format of the file should be according to the example:
 config file name and components with what suits you.
 
   The sample script:
-  ```
+  ```bash
   #!/usr/bin/env bash
   analysis=$1
   wrfout=$2

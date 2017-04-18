@@ -1,1 +1,1 @@
-Weather On Demand Documentation - [Belgingur](http://belgingur.eu)
+[Weather On Demand](https://github.com/Belgingur/WOD-Documentation/wiki/) - [©Belgingur](http://belgingur.eu)

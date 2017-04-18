@@ -1,6 +1,4 @@
-The production WOD database is named wod and is hosted on the virtual machine named service. To log on to the database do `psql -h service.DOMAIN.?? -U wod where DOMAIN.??` is the domain name and ending of the virtual machine service. A similar connection can also be created in e.g. [pgAdmin3[(http://www.pgadmin.org/).
-
-A list of useful WOD SQL commands is given in the User Manual part of this document.
+There are two WOD databases, named `troupe` and `truthy`. This document details the `troupe` database, which you can [connect to as described in the HowTo document](HowTo-Guides#howto-connect-to-the-troupe-database). That document also shows a number of useful SQL commands.
 
 The main database tables are depicted in Figure 3, a more detailed meaning of
 each column is given in the text.
@@ -9,16 +7,12 @@ each column is given in the text.
 
 > *Schematic of the WOD Database*
 
-In general, the top-level ID-numbers are cascaded down the hierarchy. The unique ID-number of the Schedule becomes the sch_id (or schedule_id) of the corresponding Job. This Job in turn has an ID-number that becomes the job_id number of it’s corresponding Domain. Again, the Domain has a unique ID-number that becomes the dom_id of it’s corresponding Plot_set. Note that the ID's are purely for internal database use, i.e. to link together various database transactions. See text for further description of individual columns
+In general, the top-level ID-numbers are cascaded down the hierarchy. The unique ID-number of the Schedule becomes the `schedule_id` of the corresponding Job. This Job in turn has an ID-number that becomes the `job_id` number of it’s corresponding Domain. Again, the Domain has a unique ID-number that becomes the `dom_id` of it’s corresponding `plot_set`. Note that the ID's are purely for internal database use, i.e. to link together various database transactions. See text for further description of individual columns
 of the database.
 
-# Tables
+# schedule
 
-Here we describe each table of the database and the meaning of each column.
-
-## schedule
-
-Each record corresponds to a scheduled modelling job, whether it is currently active or not. It also corresponds to the class Schedule indata_model/schedule.py where more details can be found.
+Each record corresponds to a scheduled modelling job, whether it is currently active or not. It also corresponds to the class Schedule in `wod.git/troupe/src/data_model/schedule.py` where more details can be found.
 
 #### Identifiers
 
@@ -55,11 +49,11 @@ Each record corresponds to a scheduled modelling job, whether it is currently ac
 | `lc_job_id` | ID of last Job created from this Schedule which has completed lt_job_id If one or more Jobs are in progress from this Schedule, the ID of the on that is furthest progressed. Otherwise equals lc_job_id
 | `lt_analysis` | The last analysis for which the Schedule was triggered or rejected based on its recurrence rule
 
-## job
+# job
 
 Each record corresponds to a modelling job, whether it is currently executing,
 failed, or completed. It also corresponds to the class Job in
-`troupe/src/data_model/job.py` where more details can be found.
+`wod.git/troupe/src/data_model/job.py` where more details can be found.
 
 #### Identifiers
 
@@ -104,7 +98,7 @@ failed, or completed. It also corresponds to the class Job in
 | `st_done` | The number of completed processing steps for this job
 | `st_total` | Total processing steps for this job
 
-## domain
+# domain
 
 Each record corresponds to a modelling domain for a job. It also corresponds to
 the class Domain in `wod.git/troupe/src/data_model/domain.py` where more details can
@@ -140,7 +134,7 @@ domain index and starts at 1
 | `st_spinup` | Numer of steps to discard as spinup
 | `st_done` | Number of steps which have been modelled so far
 
-## plot_set
+# plot_set
 
 Each record corresponds to a set of plots created for a particular modelling domain in a job. It also corresponds to the class PlotSet in `wod.git/troupe/src/data_model/plot_set.py` where more details can be found.
 
@@ -174,7 +168,7 @@ Each record corresponds to a set of plots created for a particular modelling dom
 | `first_done` | Timestamp when first plot was completed or NULL if no plots are done
 | `last_done` | Timestamp when last plot was completed or NULL if not all plots are done
 
-## task
+# task
 
 Each record corresponds to an atomic task to be performed by a worker process,
 such as running the weather model or generating some plots. It also corresponds
