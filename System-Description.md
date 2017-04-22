@@ -110,11 +110,6 @@ These scripts set up the environment for running various WPS, WRF or WOD compone
 - `in-mpi {CONFIGURATION} {COMMAND}` sets up the environment for [MPI execution](http://mpitutorial.com/tutorials/) and with the `machinefile` from `/etc/wod/machinefile-{CONFIGURATION}` if it exists. Many of the earlier scripts call something like `in-mpi wrf command.exe` or similar.
 - `in-mpi-wrapper` is used for remote execution in MPI by the `in-mpi` script and sets up the runtime environment on each host. It is rarely run directly.
 
-**[TODO](https://github.com/Belgingur/WOD/issues/203):** These commands should have wrapper scripts created for them.
-- `~/wod.git/troupe/src/modeller/steps/cycle_state.py` Cycles state from the WRF-Chem model output to the input for a subsequent simulation.
-- `~/wod.git/modeller/process_job.py` Runs all, or some, of the pre-processing and modelling steps of a job. Does no plotting and needs the WOD database with meta-data.
-- `~/wod.git/plotter/generate_plots.py` Generates all, or some, plots for a job or wrfout-file. Can both be run with, or without, input from the WOD meta-data database.
-
 # Integration
 
 Integration with the WOD system can happen either through the published APIs, as we've seen before, or through post-processing scripts triggered by progress of particular jobs. 
