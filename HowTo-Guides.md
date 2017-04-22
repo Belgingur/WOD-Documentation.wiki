@@ -2,18 +2,12 @@
 
 ## HowTo connect to the Troupe Database
 
-Many of the guidelets below require you to connect to the database. The simplest way to do that is to be a `sudo` user on the database server and run:
+Many of the guidelets below require you to connect to the database. As either `root` or a user in the `wod` group, run:
 ```bash
-sudo -u postgres psql troupe
+psql_troupe
 ```
 
-Alternatively, find the password for the `troupe` database user with `grep troupe.db.password ~saltmaster/wod.git/deploy/pillar/deployments/$(hostname -s)-secrets.sls` and then run
-
-```bash
-psql -h localhost -U troupe
-```
-
-You may want to consult the [introduction to psql](http://postgresguide.com/utilities/psql.html) to use this effectively.
+You may want to consult the [introduction to psql](http://postgresguide.com/utilities/psql.html) to use this effectively. Also note that there is an equivalent `psql_truthy` command.
 
 ## HowTo submit a forecast job
 

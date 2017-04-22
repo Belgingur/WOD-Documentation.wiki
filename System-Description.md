@@ -91,6 +91,9 @@ These scripts are generally run by the Modeller as part of processing a particul
 - `metgrid` runs [`metgrid.exe` from WPS](http://www2.mmm.ucar.edu/wrf/users/docs/user_guide/users_guide_chap3.html) after setting up the environment for it. This horizontally interpolates meteorological data onto the simulation domains and is configured in a `namelist.wps` file in the current directory.
 - `real` runs [`real.exe` from WRF](http://www2.mmm.ucar.edu/wrf/users/docs/user_guide/users_guide_chap4.html#Real) after setting up the environment for it. This further pre-processes the environment data for the WRF model and is configured in a `namelist.input` file in the current directory.
 - `wrf` runs [`wrf.exe` from WRF](http://www2.mmm.ucar.edu/wrf/users/docs/user_guide/users_guide_chap5.html) after setting up the environment for it. This finally runs the weather model and is configured in a `namelist.input` file in the current directory.
+- `cycle_wrfout` transfers output state from a WRF model run to the input state of a later one. Run with `--help` for details.
+- `process_job` runs all or some of the pre-processing and modelling steps of a job. Run with `--help` for details.
+- `generate_plots` generates weather plots from the output of a job or from a specific wrfout file. Run with `--help` for details.
 
 ##### House Keeping
 
