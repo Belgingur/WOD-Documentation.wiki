@@ -126,7 +126,7 @@ Integration with the WOD system can happen either through the published APIs, as
 
 ## Triggers
 
-The Conductor sends messages about job process to RabbitMQ, so arbitrary action can be taken in response. Most commonly, though, the desired action is to run post-processing and archiving scripts, so the WOD system has a Trigger service for this. It is configured by adding a configuration fragment file matching either `/wodroot/post_process/*/trigger.yml` or `/etc/wod/trigger.d/*.yml` in the format expected by Trigger. An example can be found in `/wodroot/post_process/point_forecast/trigger.yml`.
+The Conductor sends messages about job process to RabbitMQ, so arbitrary action can be taken in response. Most commonly, though, the desired action is to run post-processing and archiving scripts, so the WOD system has a Trigger service for this. It is configured by adding a configuration fragment file matching either `/wodroot/post_process/*/trigger.yml` or `/etc/wod/trigger.d/*.yml` in the format expected by Trigger. An example can be found in `/wodroot/post_process/point_forecast/trigger.yml` and also in the master config file at `/etc/wod/trigger.yml`.
 
 Once a triggered job completes (or fails!) a message is sent back to RabbitMQ and further processing can be triggered on that message, (e.g. converting the format of the point forecasts from csv files to xml files).
 
