@@ -40,7 +40,6 @@ Each record corresponds to a scheduled modelling job, whether it is currently ac
 | field | description
 | ----- | -----------
 | `pri_base` | Pass this base priority to new jobs
-| `pri_slope` | Pass this priority slope to new jobs | 
 
 #### Progress:
 
@@ -82,9 +81,7 @@ failed, or completed. It also corresponds to the class Job in
 
 | field | description
 | ----- | -----------
-| `pri_base` | The base priority of this job. Often inherited from Schedule
-| `pri_slope` | Increase in priority per hour that Job is unprocessed
-| `pri_boost` | Additional priority for this job
+| `pri_base` | The base priority of this job, usually inherited from Schedule. When selecting tasks to run, treat this job as if it is this  many seconds older than it is.
 
 #### Progress
 
