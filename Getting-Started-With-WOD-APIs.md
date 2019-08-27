@@ -117,11 +117,15 @@ A `schedule` is a forecast run in the WOD System and scheduled to repeat regular
 
 Example: https://wod-verne.belgingur.is/api/v2/data/point/schedule/natlantic-10-2/all/latlon/64.132,-21.873/vars/@meteogram.json
 
-A **`job`** is a single forecast run either manually or, more often, from a `schedule` being triggered. When the example above was written, the meta-data for the response showed (at `sections[1].job`) that one of the jobs contributing to it was `20190826-221312-19cfdfb7dfe0` so we use that for the following example:
+#### Job
+
+A `job` is a single forecast run either manually or, more often, from a `schedule` being triggered. When the example above was written, the meta-data for the response showed (at `sections[1].job`) that one of the jobs contributing to it was `20190826-221312-19cfdfb7dfe0` so we use that for the following example:
 
 Example: https://wod-verne.belgingur.is/api/v2/data/point/job/20190826-221312-19cfdfb7dfe0/all/latlon/64.132,-21.873/vars/@meteogram.json
 
-An **`upstream`** forecast is one that the WOD System acquires from external sources and makes available through the WOD APIs. It depends on the particular deployment which upstream forecasts are configured but `global-gfs` is commonly available.
+#### Upstream
+
+An `upstream` forecast is one that the WOD System acquires from external sources and makes available through the WOD APIs. It depends on the particular deployment which upstream forecasts are configured but `global-gfs` is commonly available.
 
 As of this writing, the upsteam point-forecast APIs are not as complete as the ones for returning WOD forecast data and in particular fewer variables are available.
 
