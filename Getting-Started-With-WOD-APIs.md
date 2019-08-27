@@ -1,0 +1,128 @@
+# Overview
+
+Each WOD System Deployment comes with a set of APIs. These deployments can either be hosted by Belgingur or at customer premises. If you have a local deployment, please replace the hostname, forecast references and geographic points below with ones suitable for your deployment.
+
+The primary WOD API server hosted by Belgingur is **[wod-verne.belgingur.is](https://wod-verne.belgingur.is/api/v2/ui/)** and all examples will use that. There is also a [wod-ci.belgingur.is](https://wod-ci.belgingur.is/api/v2/ui/) which is used for development and testing pre-release features.
+
+## Contacting Belgingur
+
+**TODO**
+
+## Accessing the APIs
+
+The WOD APIs are based on [Swagger](https://swagger.io/) and will in time be upgraded to [OpenAPI 3.0](https://swagger.io/specification/). This means that there is a [specification](https://wod-verne.belgingur.is/api/v2/swagger.json) for the API which can be used by [client tools](https://swagger.io/tools/open-source/) and code generators to access the API.
+
+One such tool is the **[WOD Swagger UI Page](https://wod-verne.belgingur.is/api/v2/ui/)** which is based entirely on the specification. It is the primary way for integrators to access documentation about specific end-points and to experiment with the API. Now would be a good time to open the UI and look at the available API functions. The most interesting ones are in the [data-point](https://wod-verne.belgingur.is/api/v2/ui/#!/data45point) and [plot-point](https://wod-verne.belgingur.is/api/v2/ui/#!/plot45point) sections.
+
+Once you're familiar with the APIs, another common way to access them is with [curl tool](https://curl.haxx.se/docs/tooldocs.html). The Swagger UI shows the curl command corresponding to each call that it makes so variants of it can be repeated on the command-line.
+
+```
+$ curl https://wod-verne.belgingur.is/api/v2/ping
+{"detail":"401 Unauthorized: No authorization token provided","status":401,"title":"Unauthorized","type":"about:blank"}
+```
+
+It can be helpful to pipe the API response though a utility such as [jq](https://stedolan.github.io/jq/) to make it more readable. In later examples the output may be shown as if it had been passed through `jq` and the headers dumped:
+
+```
+$ curl --dump-header /dev/stderr -s https://wod-verne.belgingur.is/api/v2/ping | jq .
+HTTP/2 401
+server: nginx/1.16.0
+date: Tue, 27 Aug 2019 11:46:59 GMT
+content-type: application/problem+json
+content-length: 120
+www-authenticate: Basic realm="WOD"
+access-control-allow-origin: *
+
+{
+  "detail": "401 Unauthorized: No authorization token provided",
+  "status": 401,
+  "title": "Unauthorized",
+  "type": "about:blank"
+}
+```
+
+### Authentication
+
+Most API end-points require authentication to access. The only exceptions are APIs accessed by web applications running on end-user's machines and we are working on a token-based approach to restricting access even there. The previous example shows what happens when APIs are accessed without credentials.
+
+Credentials are in the form of a `cient_id` and a `client_key`, either using HTTP Basic Authentication or by passing those credentials in the `WOD-Auth` header as `client_id:client_key`.
+
+Assuming that the environment variables `client_id` and `client_key` have been set, then both of these curl commands will call the simple `ping` API:
+
+```
+$ curl -H "WOD-Auth: $client_id:$client_key" https://wod-verne.belgingur.is/api/v2/ping
+{"pong": "bouncy"}
+```
+```
+logi@saxi:~$ curl --user "$client_id:$client_key" https://wod-verne.belgingur.is/api/v2/ping
+{"pong": "bouncy"}
+```
+
+In later examples we will omit the authentication as it is entirely repetitive.
+
+### Tracing and Debugging
+
+Each WOD API response includes certain custom headers which are useful for identifying any porblems.
+
+* `x-wod-cache-status: MISS` indicates whether the request could be served from the server's HTTP cache. In this case it couldn't but other values include `HIT` and `EXPIRED`.
+* `x-wod-request-id: 24e5066bba994d9b` is the unique ID of this request which allows Belgingur to link it to any problems or processing that was caused by this request. It will also be linked with the `client_id` in the logs.
+* `x-wod-version: 2019-katla#93fe070` gives the exact version of the WOD code that the server is running. It shows the release name (or `master` when running a development version) as well as the code version hash in case the code was updated without changing the release name (especially on `master`)
+
+When getting in touch with Belginur about any API problems, please include these headers if at all possible.
+
+### Rate Limiting
+
+To protect Belgingur's servers from abuse we primarily ask that integrators keep in mind that certain requests can place a very large load on the servers, particularly if they require calculations to be performed on large four-dimensional model output variables.
+
+In addition to this we have implemented rate-limiting of requests so that if requests are made in a tight loop the API will go through these steps:
+
+1. Perform an initial burst of 10 operations as fast as possible
+1. Perform the next 40 operations at a rate of 5r/s
+1. Perform the next 200 operations at a rate of 1r/s
+1. Start rejecting requests exceeding 20r/min
+
+The request counts may be adjusted and assume that there is no network latency or processing time involved. In reality it takes a while for a single loop to fill the request queue. If you worry that your use-case may run into any of these restrictions, please be in touch about finding or creating a more efficient way to achieve your goal.
+
+This shows a request being rejected after multiple concurrent processes have been hitting the server for a while:
+```
+HTTP/2 429
+server: nginx/1.16.0
+date: Tue, 27 Aug 2019 12:44:32 GMT
+content-type: application/json
+content-length: 232
+
+{
+  "status": 429,
+  "title": "Too Many Requests",
+  "detail": "There has been a suspiciously high number of requests from your IP address: xxx.yyy.zzz.www. Please wait and try again or use more efficient API calls.",
+  "type": "about:blank"
+}
+```
+
+## Forecast APIs
+
+There is a number of APIs for accessing weather forecast data and the complete list is in the [WOD Swagger UI](https://wod-verne.belgingur.is/api/v2/ui/). Here we will discuss only the high-level concepts required to understand and use the specific API end-points.
+
+The examples given will be for variants of the [all-domain single-point forecast end-point](https://wod-verne.belgingur.is/api/v2/ui/#!/data45point/get_data_point_forecast_type_forecast_all_latlon_lat_lon_vars_vars_fmt) to forecast for Belgingur HQ in Reykjavík and we will use the `@meteogram` variable list. See the the section on [meta-data APIs](#meta-data-apis) for how to find other forecasts and variables to return.
+
+### Forecast Types and references
+
+The WOD System works with 3 types of forecasts and certain APIs expect a forecast type to be specified:
+
+#### Schedule
+
+A `schedule` is a forecast run in the WOD System and scheduled to repeat regularly. This can happen every 6 hours, daily or weekly depending on the schedule's configuration. Referencing the schedule causes the WOD APIs to produce the latest available data for any forecast job that has been run from this schedule or even to combine an on-going job, for the absolute latest data, with an earlier completed job for longer reach. The details depend on the particular API.
+
+**Example:** https://wod-verne.belgingur.is/api/v2/data/point/schedule/natlantic-10-2/all/latlon/64.1317691,-21.873166/vars/@meteogram.json
+
+A **`job`** is a single forecast run either manually or, more often, from a `schedule` being triggered. 
+
+An **`upstream`** forecast
+
+## Observation APIs
+
+**TODO**
+
+## Meta-data APIs
+
+**TODO**
