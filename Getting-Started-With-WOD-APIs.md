@@ -2,11 +2,11 @@
 
 Each WOD System Deployment comes with a set of APIs. These deployments can either be hosted by Belgingur or at customer premises. If you have a local deployment, please replace the hostname, forecast references and geographic points below with ones suitable for your deployment.
 
-The primary WOD API server hosted by Belgingur is **[wod-verne.belgingur.is](https://wod-verne.belgingur.is/api/v2/ui/)** and all examples will use that. There is also a [wod-ci.belgingur.is](https://wod-ci.belgingur.is/api/v2/ui/) which is used for development and testing pre-release features.
+The primary WOD API server hosted by Belgingur is **[wod-verne.belgingur.is](https://wod-verne.belgingur.is/api/v2/ui/)** and all examples will use that. There is also [wod-ci.belgingur.is](https://wod-ci.belgingur.is/api/v2/ui/) which is used for development and testing pre-release features.
 
 ## Contacting Belgingur
 
-For more information about the WOD System, licensing or getting access to the WOD APIs hosted by Belgingur, please e-mail us at info@belgingur.eu
+For more information about the WOD System, licensing or getting access to the WOD APIs hosted by Belgingur, please e-mail us at belgingur@belgingur.eu
 
 In addition we have a [mailing-list for operational issues or significant updates](https://groups.google.com/forum/#!forum/wod-operations) where you can apply for membership.
 
@@ -68,7 +68,7 @@ Each WOD API response includes certain custom headers which are useful for ident
 
 * `x-wod-cache-status: MISS` indicates whether the request could be served from the server's HTTP cache. In this case it couldn't but other values include `HIT` and `EXPIRED`.
 * `x-wod-request-id: 24e5066bba994d9b` is the unique ID of this request which allows Belgingur to link it to any problems or processing that was caused by this request. It will also be linked with the `client_id` in the logs.
-* `x-wod-version: 2019-katla#93fe070` gives the exact version of the WOD code that the server is running. It shows the release name (or `master` when running a development version) as well as the code version hash in case the code was updated without changing the release name (especially on `master`)
+* `x-wod-version: 2019-katla#93fe070` gives the exact version of the WOD code that the server is running. It shows the release name (or `master` when running a development version) as well as the code version hash in case the code was updated without changing the release name (especially on `master`). The release names are constructed to be in alphabetical order over time.
 
 When getting in touch with Belginur about any API problems, please include these headers if at all possible.
 
