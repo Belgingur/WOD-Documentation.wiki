@@ -8,3 +8,7 @@ The ISOR-Belgingur partnership provides accurate weather forecasting solutions f
 Our core expertise is in downscaling and optimizing weather forecasts according to local topography, land use and weather patterns, making our approach particularly suitable for islands and complex terrain. We have developed
 proprietary technology to improve the efficiency and scalability of forecast computation resulting in greater flexibility and responsiveness for a range of applications. Our team of experts has many years of experience collaborating with leading international meteorological organizations in meteorological research
 and development.
+
+## For Integrators
+
+* [Getting started with WOD APIs]
