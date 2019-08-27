@@ -6,7 +6,9 @@ The primary WOD API server hosted by Belgingur is **[wod-verne.belgingur.is](htt
 
 ## Contacting Belgingur
 
-**TODO**
+For more information about the WOD System, licensing or getting access to the WOD APIs hosted by Belgingur, please e-mail us at info@belgingur.eu
+
+In addition we have a [mailing-list for operational issues or significant updates](https://groups.google.com/forum/#!forum/wod-operations) where you can apply for membership.
 
 ## Accessing the APIs
 
@@ -14,7 +16,7 @@ The WOD APIs are based on [Swagger](https://swagger.io/) and will in time be upg
 
 One such tool is the **[WOD Swagger UI Page](https://wod-verne.belgingur.is/api/v2/ui/)** which is based entirely on the specification. It is the primary way for integrators to access documentation about specific end-points and to experiment with the API. Now would be a good time to open the UI and look at the available API functions. The most interesting ones are in the [data-point](https://wod-verne.belgingur.is/api/v2/ui/#!/data45point) and [plot-point](https://wod-verne.belgingur.is/api/v2/ui/#!/plot45point) sections.
 
-Once you're familiar with the APIs, another common way to access them is with [curl tool](https://curl.haxx.se/docs/tooldocs.html). The Swagger UI shows the curl command corresponding to each call that it makes so variants of it can be repeated on the command-line.
+Once you're familiar with the APIs, another common way to access them is with [curl tool](https://curl.haxx.se/docs/tooldocs.html) or directly in a web browser. The Swagger UI shows both the URL and the curl command corresponding to each call that it makes so variants of it can be repeated on the command-line.
 
 ```
 $ curl https://wod-verne.belgingur.is/api/v2/ping
@@ -113,11 +115,17 @@ The WOD System works with 3 types of forecasts and certain APIs expect a forecas
 
 A `schedule` is a forecast run in the WOD System and scheduled to repeat regularly. This can happen every 6 hours, daily or weekly depending on the schedule's configuration. Referencing the schedule causes the WOD APIs to produce the latest available data for any forecast job that has been run from this schedule or even to combine an on-going job, for the absolute latest data, with an earlier completed job for longer reach. The details depend on the particular API.
 
-**Example:** https://wod-verne.belgingur.is/api/v2/data/point/schedule/natlantic-10-2/all/latlon/64.1317691,-21.873166/vars/@meteogram.json
+Example: https://wod-verne.belgingur.is/api/v2/data/point/schedule/natlantic-10-2/all/latlon/64.132,-21.873/vars/@meteogram.json
 
-A **`job`** is a single forecast run either manually or, more often, from a `schedule` being triggered. 
+A **`job`** is a single forecast run either manually or, more often, from a `schedule` being triggered. When the example above was written, the meta-data for the response showed (at `sections[1].job`) that one of the jobs contributing to it was `20190826-221312-19cfdfb7dfe0` so we use that for the following example:
 
-An **`upstream`** forecast
+Example: https://wod-verne.belgingur.is/api/v2/data/point/job/20190826-221312-19cfdfb7dfe0/all/latlon/64.132,-21.873/vars/@meteogram.json
+
+An **`upstream`** forecast is one that the WOD System acquires from external sources and makes available through the WOD APIs. It depends on the particular deployment which upstream forecasts are configured but `global-gfs` is commonly available.
+
+As of this writing, the upsteam point-forecast APIs are not as complete as the ones for returning WOD forecast data and in particular fewer variables are available.
+
+Example: https://wod-verne.belgingur.is/api/v2/data/point/upstream/global-gfs/latlon/64.132,-21.873/vars/air_temperature_at_2m_agl,wind_speed_at_10m_agl.json
 
 ## Observation APIs
 
