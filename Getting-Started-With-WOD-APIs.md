@@ -133,7 +133,9 @@ Example: https://wod-verne.belgingur.is/api/v2/data/point/upstream/global-gfs/la
 
 ## Observation APIs
 
-**TODO**
+There is a limited bug growing set of APIs for dealing with weather stations and observations. They are currently handled by a [separate truthy API server](https://wod-verne.belgingur.is/api/v2/truthy/ui/) but work is underway to fold this into the main APIs.
+
+**TODO** document further after [API merger](https://github.com/Belgingur/WOD/issues/813)
 
 ## Meta-data APIs
 
