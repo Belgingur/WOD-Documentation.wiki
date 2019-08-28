@@ -66,7 +66,7 @@ In later examples we will omit the authentication as it is entirely repetitive.
 
 Each WOD API response includes certain custom headers which are useful for identifying any porblems.
 
-* `x-wod-cache-status: MISS` indicates whether the request could be served from the server's HTTP cache. In this case it couldn't but other values include `HIT` and `EXPIRED`.
+* `x-wod-cache-status: MISS` indicates whether the request could be served from the server's HTTP cache. In this case it couldn't, but other values include `HIT` and `EXPIRED`.
 * `x-wod-request-id: 24e5066bba994d9b` is the unique ID of this request which allows Belgingur to link it to any problems or processing that was caused by this request. It will also be linked with the `client_id` in the logs.
 * `x-wod-version: 2019-katla#93fe070` gives the exact version of the WOD code that the server is running. It shows the release name (or `master` when running a development version) as well as the code version hash in case the code was updated without changing the release name (especially on `master`). The release names are constructed to be in alphabetical order over time.
 
