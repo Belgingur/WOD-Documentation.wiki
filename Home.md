@@ -12,3 +12,4 @@ and development.
 ## For Integrators
 
 * [[Getting Started With WOD APIs]]
+* [[WOD API Change Logs]]
