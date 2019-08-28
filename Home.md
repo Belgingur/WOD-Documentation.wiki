@@ -13,3 +13,11 @@ and development.
 
 * [[Getting Started With WOD APIs]]
 * [[WOD API Change Logs]]
+
+## For Administrators
+
+- [System Description](System-Description)
+- [System Environment](System-Environment)
+- [Configuration](Configuration)
+- [Database](Database) 
+- [HowTo Guides](HowTo-Guides)
