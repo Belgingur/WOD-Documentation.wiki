@@ -48,6 +48,10 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI page
 
 ## Removals
 
+### Removed Features
+
+The **Truthy Widget** has been removed in its entirety. It had out-lived its usefulness, was not being used, and required a lot of code to be maintained as we develop the rest of the WOD System.
+
 ### Removed API calls
 
 - The aggregate point-forecast APIs have been removed as they were disused and would have required maintenance. The APIs are:
