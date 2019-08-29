@@ -30,6 +30,21 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI page
 - `solar_irradiance_laterally_tracked` → `solar_irradiance_tilted_tracked` to avoid confusion with the new `solar_irradiance_horizontal_tracked`
 
 
+## Removals
+
+#### Removed Features
+
+The **Truthy Widget** has been removed in its entirety. It had out-lived its usefulness, was not being used, and required a lot of code to be maintained as we develop the rest of the WOD System.
+
+#### Removed API calls
+
+- The aggregate point-forecast APIs have been removed as they were disused and would have required maintenance. The APIs are:
+
+    - `/data/point/schedule/{schedule}/{domain}/latlon/{lat},{lon}/vars/{vars}/aggregate/{tz}.{fmt}`
+    - `/data/point/schedule/{schedule}/{domain}/latlon/{lat},{lon}/vars/{vars}/aggregate/{tz}/date/yesterday.{fmt}`
+    - `/data/point/schedule/{schedule}/{domain}/multipoint/aggregate/{tz}/date/yesterday.json`
+
+
 ## Deprecations
 
 #### Deprecated API calls
@@ -44,18 +59,3 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI page
 
     - `/forecast/{schedule}/{domain}/{station}/{variable}/{forecast_age}/{analysis_hours}`
     - `/forecast/{schedule}/{domain}/{station}/{variable}/{forecast_age}/{analysis_hours}/{start_date},{end_date}`
-
-
-## Removals
-
-#### Removed Features
-
-The **Truthy Widget** has been removed in its entirety. It had out-lived its usefulness, was not being used, and required a lot of code to be maintained as we develop the rest of the WOD System.
-
-#### Removed API calls
-
-- The aggregate point-forecast APIs have been removed as they were disused and would have required maintenance. The APIs are:
-
-    - `/data/point/schedule/{schedule}/{domain}/latlon/{lat},{lon}/vars/{vars}/aggregate/{tz}.{fmt}`
-    - `/data/point/schedule/{schedule}/{domain}/latlon/{lat},{lon}/vars/{vars}/aggregate/{tz}/date/yesterday.{fmt}`
-    - `/data/point/schedule/{schedule}/{domain}/multipoint/aggregate/{tz}/date/yesterday.json`
