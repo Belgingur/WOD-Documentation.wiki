@@ -14,6 +14,19 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI page
     - `GET /plot/point/upstream/{upstream}/latlon/{lat},{lon}/duration/{duration_unit}/{duration_length}/{plot}.{img_fmt}`
     - `GET  /plot/point/{forecast_type}/{forecast}/{domain}/latlon/{lat},{lon}/duration/{duration_unit}/{duration_length}/meteogram.{img_fmt}`
 
+- The APIs returning data for all domains of a job or schedule or for a specific one have been merged in a way that is compatible with both of the older APIs:
+
+    - `GET ...` replaces
+        - `GET ...` **TODO:**
+        - `GET ...`
+    - `GET ...` replaces
+        - `GET ...` **TODO:**
+        - `GET ...`
+    - `GET ...` replaces
+        - `GET ...` **TODO:**
+        - `GET ...`
+
+
 #### New WOD Variables
 
 - `solar_irradiance_horizontal_tracked` which estimates power available to a solar panel which tracks the sun from East to West but is flat on the ground at solar noon.
