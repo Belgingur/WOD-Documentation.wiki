@@ -8,11 +8,14 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI page
 
 - `POST /data/point/new/{forecast_type}/{forecast}/{domain}/multipoint.csv` joins the existing `.json` version but returns the data in a pivoted and denormalised CSV format.
 
-- There are new APIs for returning upstream forecast data or point-forecast plots from upstream or WOD forecast data but which are limited to a certain duration. The APIs are:
+- There are new APIs for returning point-forecast data or point-forecast plots from upstream or WOD forecast data which are limited to a certain duration. The APIs are:
 
-    - `GET /data/point/upstream/{upstream}/latlon/{lat},{lon}/duration/{duration_unit}/{duration_length}/vars/{vars}.{fmt}`
-    - `GET /plot/point/upstream/{upstream}/latlon/{lat},{lon}/duration/{duration_unit}/{duration_length}/{plot}.{img_fmt}`
-    - `GET  /plot/point/{forecast_type}/{forecast}/{domain}/latlon/{lat},{lon}/duration/{duration_unit}/{duration_length}/meteogram.{img_fmt}`
+    - `GET /data/point/{forecast_type}/{forecast}/{domain}/latlon/{lat},{lon}/duration/{duration}/{duration_unit}/vars/{vars}.{fmt}`
+    - `GET /data/point/{forecast_type}/{forecast}/{domain}/latlon/{lat},{lon}/duration/{duration}/{duration_unit}/meteogram.xml`
+    - `POST /data/point/{forecast_type}/{forecast}/{domain}/duration/{duration}/{duration_unit}/multipoint.{fmt}`
+    - `GET /data/point/upstream/{upstream}/latlon/{lat},{lon}/duration/{duration}/{duration_unit}/vars/{vars}.{fmt} `
+    - `GET /plot/point/{forecast_type}/{forecast}/{domain}/latlon/{lat},{lon}/duration/{duration}/{duration_unit}/meteogram.{img_fmt}`
+    - `GET /plot/point/upstream/{upstream}/latlon/{lat},{lon}/duration/{duration}/{duration_unit}/{plot}.{img_fmt}`
 
 - The APIs returning data or plots for all domains of a job or schedule or for a specific one have been merged in a way that is compatible with both of the older APIs:
 
