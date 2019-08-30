@@ -38,10 +38,6 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI page
 
 ## Breaking Changes
 
-#### API Response changes
-
-- **TODO:** multipoint response change
-
 #### Renamed WOD Variables
 
 - `solar_irradiance_laterally_tracked` → `solar_irradiance_tilted_tracked` to avoid confusion with the new `solar_irradiance_horizontal_tracked`
