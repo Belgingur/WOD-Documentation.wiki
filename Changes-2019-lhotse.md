@@ -6,7 +6,7 @@ See [Changes in other releases](https://github.com/Belgingur/WOD-Documentation/w
 
 ## New Features
 
-#### New APIs
+#### New API calls
 
 - `POST /data/point/new/{forecast_type}/{forecast}/{domain}/multipoint.csv` joins the existing `.json` version but returns the data in a pivoted and denormalised CSV format.
 
