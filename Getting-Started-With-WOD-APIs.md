@@ -56,7 +56,7 @@ $ curl -H "WOD-Auth: $client_id:$client_key" https://wod-verne.belgingur.is/api/
 {"pong": "bouncy"}
 ```
 ```
-logi@saxi:~$ curl --user "$client_id:$client_key" https://wod-verne.belgingur.is/api/v2/ping
+$ curl --user "$client_id:$client_key" https://wod-verne.belgingur.is/api/v2/ping
 {"pong": "bouncy"}
 ```
 
