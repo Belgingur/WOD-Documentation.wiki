@@ -2,6 +2,8 @@ This page lists client-visible changes introduced in the [2019-lhotse release](h
 
 For documentation of the APIs in question, please go to the [WOD Swagger UI page](https://wod-verne.belgingur.is/api/v2/ui/)
 
+See [Changes in other releases](https://github.com/Belgingur/WOD-Documentation/wiki/WOD-API-Change-Logs)
+
 ## New Features
 
 #### New APIs
