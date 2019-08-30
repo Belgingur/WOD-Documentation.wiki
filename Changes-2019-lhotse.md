@@ -14,18 +14,19 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI page
     - `GET /plot/point/upstream/{upstream}/latlon/{lat},{lon}/duration/{duration_unit}/{duration_length}/{plot}.{img_fmt}`
     - `GET  /plot/point/{forecast_type}/{forecast}/{domain}/latlon/{lat},{lon}/duration/{duration_unit}/{duration_length}/meteogram.{img_fmt}`
 
-- The APIs returning data for all domains of a job or schedule or for a specific one have been merged in a way that is compatible with both of the older APIs:
+- The APIs returning data or plots for all domains of a job or schedule or for a specific one have been merged in a way that is compatible with both of the older APIs:
 
-    - `GET ...` replaces
-        - `GET ...` **TODO:**
-        - `GET ...`
-    - `GET ...` replaces
-        - `GET ...` **TODO:**
-        - `GET ...`
-    - `GET ...` replaces
-        - `GET ...` **TODO:**
-        - `GET ...`
+    - `GET /data/point/{forecast_type}/{forecast}/{domain}/latlon/{lat},{lon}/vars/{vars}.{fmt} ` replaces
+        - `GET /data/point/{forecast_type}/{forecast}/{domain}/latlon/{lat},{lon}/vars/{vars}.{fmt}`
+        - `GET /data/point/{forecast_type}/{forecast}/all/latlon/{lat},{lon}/vars/{vars}.{fmt}`
 
+    - `GET /data/point/{forecast_type}/{forecast}/{domain}/latlon/{lat},{lon}/meteogram.xml` replaces
+        - `GET /data/point/{forecast_type}/{forecast}/{domain}/latlon/{lat},{lon}/meteogram.xml`
+        - `GET /data/point/{forecast_type}/{forecast}/all/latlon/{lat},{lon}/meteogram.xml`
+
+    - `GET /plot/point/{forecast_type}/{forecast}/{domain}/latlon/{lat},{lon}/meteogram.{img_fmt}` replaces
+        - `GET /plot/point/{forecast_type}/{forecast}/{domain}/latlon/{lat},{lon}/meteogram.{img_fmt}`
+        - `GET /plot/point/{forecast_type}/{forecast}/all/latlon/{lat},{lon}/meteogram.{img_fmt}`
 
 #### New WOD Variables
 
