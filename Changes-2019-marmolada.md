@@ -28,7 +28,16 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI](htt
 
 
 #### Removed API calls
+- API calls only used by Truthy Widget (removed in the previous release) have been removed:
 
+    - `/{deployment_id}`
+    - `/{deployment_id}/{schedule}/{domain}`
+    - `/{deployment_id}/{schedule}/{domain}/{station}/{variable}-{forecast_age}`
+
+- API calls for historical forecast data for weather stations have been removed. This is now done by requesting point-forecasts for old jobs and arbitrary points within the job's domain:
+
+    - `/forecast/{schedule}/{domain}/{station}/{variable}/{forecast_age}/{analysis_hours}`
+    - `/forecast/{schedule}/{domain}/{station}/{variable}/{forecast_age}/{analysis_hours}/{start_date},{end_date}`
 
 
 ## Deprecations
