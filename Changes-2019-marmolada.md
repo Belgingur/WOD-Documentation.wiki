@@ -7,12 +7,9 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI](htt
 
 #### New API calls
 
-- `GET /foo/bar` does amazing new things
-
-- These end-points have been added for doing new and wondrous things:
-
-    - `GET /hobbiton/bilbo`
-    - `GET /hobbiton/frodo`
+The `station` and `observation` data APIs are moved to a new location and available as the following calls from the main API:
+- `GET /observation/data/{station}/vars/{vars}/dates/{start_date},{end_date}/data.json`
+- `GET /observation/station/domain/center/{lat},{lon}/sn/{extent_sn}/we/{extent_we}/proj/{proj}/data.json`
 
 #### New WOD Variables
 
@@ -43,3 +40,6 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI](htt
 ## Deprecations
 
 #### Deprecated API calls
+- API calls for `stations` and `observations` in `Truthy` API have been moved and the old versions are now deprecated and will be removed in the next release:
+    - `GET /observations/{station}/vars/{vars}/dates/{start_date},{end_date}/data.json` 
+    - `GET /stations/domain/center/{lat},{lon}/sn/{extent_sn}/we/{extent_we}/proj/{proj}/data.json`
