@@ -1,6 +1,6 @@
 This page lists client-visible changes introduced in the [2019-marmolada release](https://github.com/orgs/Belgingur). See also [Changes in other releases](https://github.com/Belgingur/WOD-Documentation/wiki/WOD-API-Change-Logs).
 
-For documentation of the APIs in question, please go to the [WOD Swagger UI](https://wod-verne.belgingur.is/api/v2/ui/) page.
+For documentation of the APIs in question, please go to the [WOD Swagger UI](https://wod.belgingur.is/api/v2/ui/) page.
 
 
 ## New Features
@@ -38,6 +38,10 @@ The `station` and `observation` data APIs are moved to a new location and availa
 
 
 ## Deprecations
+
+#### Deprecated Host Name
+
+- The main hosted WOD API server is now called `wod.belgingur.is` rather than `wod-verne.belgingur.is`. The old name will work for some time but is not guaranteed to work indefinitely.
 
 #### Deprecated API calls
 - API calls for `stations` and `observations` in `Truthy` API have been moved and the old versions are now deprecated and will be removed in the next release:
