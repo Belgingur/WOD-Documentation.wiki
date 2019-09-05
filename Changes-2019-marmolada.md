@@ -11,6 +11,9 @@ The `station` and `observation` data APIs are moved to a new location and availa
 - `GET /observation/data/{station}/vars/{vars}/dates/{start_date},{end_date}/data.json`
 - `GET /observation/station/domain/center/{lat},{lon}/sn/{extent_sn}/we/{extent_we}/proj/{proj}/data.json`
 
+New `observation` API to find measurement stations within a bounding box of longitudes and latitudes has been added:
+- `GET /observation/station/bounding_box/south/{ymin}/west/{xmin}/north/{ymax}/east/{xmax}/data.json`
+
 #### New WOD Variables
 
 
