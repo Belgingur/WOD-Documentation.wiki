@@ -7,12 +7,22 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI](htt
 
 #### New API calls
 
-The `station` and `observation` data APIs are moved to a new location and available as the following calls from the main API:
-- `GET /observation/data/{station}/vars/{vars}/dates/{start_date},{end_date}/data.json`
-- `GET /observation/station/domain/center/{lat},{lon}/sn/{extent_sn}/we/{extent_we}/proj/{proj}/data.json`
+- The `station` and `observation` data APIs are moved to a new location and available as the following calls from the main API:
+  - `GET /observation/data/{station}/vars/{vars}/dates/{start_date},{end_date}/data.json`
+  - `GET /observation/station/domain/center/{lat},{lon}/sn/{extent_sn}/we/{extent_we}/proj/{proj}/data.json`
 
-New `observation` API to find measurement stations within a bounding box of longitudes and latitudes has been added:
-- `GET /observation/station/bounding_box/south/{ymin}/west/{xmin}/north/{ymax}/east/{xmax}/data.json`
+- New `observation` API to find measurement stations within a bounding box of longitudes and latitudes has been added:
+  - `GET /observation/station/bounding_box/south/{ymin}/west/{xmin}/north/{ymax}/east/{xmax}/data.json`
+
+- The APIs returning variables for job or schedule have been merged in a way that is compatible with both of the older APIs:
+  - `GET /data/meta/variables/{forecast_type}/{forecast}/{domain_n}` replaces
+    - `GET /data/meta/variables/job/{job}/{domain_n}`
+    - `GET /data/meta/variables/schedule/{schedule}/{domain_n}`
+
+  - `GET /data/meta/variables/{forecast_type}/{forecast}/{domain_n}/all` replaces
+    - `GET /data/meta/variables/job/{job}/{domain_n}/all`
+    - `GET /data/meta/variables/schedule/{schedule}/{domain_n}/all`
+
 
 #### New WOD Variables
 
