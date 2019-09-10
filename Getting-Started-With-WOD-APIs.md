@@ -10,6 +10,10 @@ For more information about the WOD System, licensing or getting access to the WO
 
 In addition we have a [mailing-list for operational issues or significant updates](https://groups.google.com/forum/#!forum/wod-operations) where you can apply for membership.
 
+## API Updates
+
+**TODO:** Document version names, release cadence and deprecation policy
+
 ## Accessing the APIs
 
 The WOD APIs are based on [Swagger](https://swagger.io/) and will in time be upgraded to [OpenAPI 3.0](https://swagger.io/specification/). This means that there is a [specification](https://wod.belgingur.is/api/v2/swagger.json) for the API which can be used by [client tools](https://swagger.io/tools/open-source/) and code generators to access the API.
@@ -138,5 +142,9 @@ There is a limited bug growing set of APIs for dealing with weather stations and
 **TODO**: document further after [API merger](https://github.com/Belgingur/WOD/issues/813)
 
 ## Meta-data APIs
+
+**TODO**: document
+
+## Plotting APIs
 
 **TODO**: document
