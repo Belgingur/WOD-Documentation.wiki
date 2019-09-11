@@ -6,6 +6,9 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI](htt
 ## New Features
 
 #### New API calls
+- New `variables/upstream` API returning metadata about the variables available in upstream forecasts:
+  - `GET /data/meta/variables/upstream/{upstream}`
+  - `GET /data/meta/variables/upstream/{upstream}/all`
 
 - The `station` and `observation` data APIs are moved to a new location and available as the following calls from the main API:
   - `GET /observation/data/{station}/vars/{vars}/dates/{start_date},{end_date}/data.json`
