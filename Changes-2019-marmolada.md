@@ -29,7 +29,8 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI](htt
 
 #### New WOD Variables
 
-  - We have added the `lightning_probability` and `lightning_rate` variables in forecast domains with a resolution of 4km or better. We will be tuning these variables over the next few weeks as we get more data to work with.
+  - New `lightning_probability` and `lightning_rate` variables in forecast domains with a resolution of 4km or better. We will be tuning these variables over the next few weeks as we get more data to work with.
+  - New `lwe_snow_depth` variable available from WOD frorecasts as well as upstream GFS forecasts. They give the liquid-water-equivalent of accumulated snow on the surface.
 
 ## Breaking Changes
 
