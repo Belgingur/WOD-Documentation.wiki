@@ -4,15 +4,14 @@ Each WOD System Deployment comes with a set of APIs. These deployments can eithe
 
 The primary WOD API server hosted by Belgingur is **[wod.belgingur.is](https://wod.belgingur.is/api/v2/ui/)** and all examples will use that. There is also [wod-ci.belgingur.is](https://wod-ci.belgingur.is/api/v2/ui/) which is used for development and testing pre-release features.
 
-## Contacting Belgingur
-
-For more information about the WOD System, licensing or getting access to the WOD APIs hosted by Belgingur, please e-mail us at belgingur@belgingur.eu
-
-In addition we have a [mailing-list for operational issues or significant updates](https://groups.google.com/forum/#!forum/wod-operations) where you can apply for membership.
-
 ## API Updates
 
-**TODO:** Document version names, release cadence and deprecation policy
+The WOD System is usually updated every 2-3 weeks and the hosted API server is then updated with the new version. At customer premises, the update schedule depends on the agreement in place with Belgingur.
+
+WOD Versions are named by the year and then a code-name for the release chosen so that the alphabetical ordering of versions is the same as the chronological. When this is written the current release is `2019-lhotse` and we are about to release `2019-marmalada`.
+
+There are [[WOD API Change Logs]] where those changes in each release which are of interest to integrators are listed. This includes **breaking changes** as well as **deprecations** which will result in breking changes later, so it is worth scanning through with each release. A notification is sent out on the [WOD API Operations](https://groups.google.com/forum/#!forum/wod-operations) list when an update is made.
+
 
 ## Accessing the APIs
 
@@ -148,3 +147,9 @@ There is a limited bug growing set of APIs for dealing with weather stations and
 ## Plotting APIs
 
 **TODO**: document
+
+## Contacting Belgingur
+
+For more information about the WOD System, licensing or getting access to the WOD APIs hosted by Belgingur, please e-mail us at belgingur@belgingur.eu
+
+In addition we have a [mailing-list for operational issues or significant updates](https://groups.google.com/forum/#!forum/wod-operations) where you can apply for membership.
