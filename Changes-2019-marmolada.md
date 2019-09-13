@@ -15,7 +15,7 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI](htt
   - `GET /observation/station/domain/center/{lat},{lon}/sn/{extent_sn}/we/{extent_we}/proj/{proj}/data.json`
 
 - New `observation` API to find measurement stations within a bounding box of longitudes and latitudes has been added:
-  - `GET /observation/station/bounding_box/south/{ymin}/west/{xmin}/north/{ymax}/east/{xmax}/data.json`
+  - `GET /observation/station/bounding_box/bottom_left/{bl_lat},{bl_lon}/top_right/{tr_lat},{tr_lon}/data.json`
 
 - The APIs returning variables for job or schedule have been merged in a way that is compatible with both of the older APIs:
   - `GET /data/meta/variables/{forecast_type}/{forecast}/{domain_n}` replaces
