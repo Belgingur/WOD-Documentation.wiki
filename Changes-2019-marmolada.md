@@ -34,7 +34,9 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI](htt
 
 ## Breaking Changes
 
-#### Renamed WOD Variables
+#### Web Links
+
+- The [WOD Swagger UI](https://wod.belgingur.is/api/v2/ui/) has been upgraded and deep links to end-points have changed. Please update any affected bookmarks or documentation links.
 
 
 ## Removals
