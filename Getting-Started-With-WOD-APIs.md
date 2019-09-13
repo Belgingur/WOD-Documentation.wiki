@@ -4,22 +4,30 @@ Each WOD System Deployment comes with a set of APIs. These deployments can eithe
 
 The primary WOD API server hosted by Belgingur is **[wod.belgingur.is](https://wod.belgingur.is/api/v2/ui/)** and all examples will use that. There is also [wod-ci.belgingur.is](https://wod-ci.belgingur.is/api/v2/ui/) which is used for development and testing pre-release features.
 
-## API Updates
+### API Updates
 
 The WOD System is usually updated every 2-3 weeks and the hosted API server is then updated with the new version. At customer premises, the update schedule depends on the agreement in place with Belgingur.
 
-WOD Versions are named by the year and then a code-name for the release chosen so that the alphabetical ordering of versions is the same as the chronological. When this is written the current release is `2019-lhotse` and we are about to release `2019-marmalada`.
+WOD Versions are named by the year and then a code-name for the release chosen so that alphabetic and chronological orderings are the same. When this is written the current release is `2019-lhotse` and we are about to release `2019-marmalada`.
 
 There are [[WOD API Change Logs]] where those changes in each release which are of interest to integrators are listed. This includes **breaking changes** as well as **deprecations** which will result in breking changes later, so it is worth scanning through with each release. A notification is sent out on the [WOD API Operations](https://groups.google.com/forum/#!forum/wod-operations) list when an update is made.
 
+### Contacting Belgingur
 
-## Accessing the APIs
+For more information about the WOD System, licensing or getting access to the WOD APIs hosted by Belgingur, please e-mail us at belgingur@belgingur.eu
+
+In addition we have a [mailing-list for operational issues or significant updates](https://groups.google.com/forum/#!forum/wod-operations) where you can apply for membership.
+
+
+# Accessing the APIs
 
 The WOD APIs are based on [Swagger](https://swagger.io/) and will in time be upgraded to [OpenAPI 3.0](https://swagger.io/specification/). This means that there is a [specification](https://wod.belgingur.is/api/v2/swagger.json) for the API which can be used by [client tools](https://swagger.io/tools/open-source/) and code generators to access the API.
 
-One such tool is the **[WOD Swagger UI Page](https://wod.belgingur.is/api/v2/ui/)** which is based entirely on the specification. It is the primary way for integrators to access documentation about specific end-points and to experiment with the API. Now would be a good time to open the UI and look at the available API functions. The most interesting ones are in the [data-point](https://wod.belgingur.is/api/v2/ui/#!/data45point) and [plot-point](https://wod.belgingur.is/api/v2/ui/#!/plot45point) sections.
+One such tool is the **[WOD Swagger UI Page](https://wod.belgingur.is/api/v2/ui/)** which is based entirely on the specification. It is the primary way for integrators to access documentation about the API including the full list of APIs and the detailed documentation of each one. This document only covers high-level concepts.
 
-Once you're familiar with the APIs, another common way to access them is with [curl tool](https://curl.haxx.se/docs/tooldocs.html) or directly in a web browser. The Swagger UI shows both the URL and the curl command corresponding to each call that it makes so variants of it can be repeated on the command-line.
+Now would be a good time to open the UI and look at the available API functions.
+
+Once you're familiar with the APIs, another common way to access them is with the [curl tool](https://curl.haxx.se/docs/tooldocs.html) or directly in a web browser. The Swagger UI shows both the URL and the curl command corresponding to each call that it makes so variants of it can be repeated on the command-line.
 
 ```
 $ curl https://wod.belgingur.is/api/v2/ping
@@ -104,7 +112,7 @@ content-length: 232
 }
 ```
 
-## Forecast APIs
+# Forecast APIs
 
 There is a number of APIs for accessing weather forecast data and the complete list is in the [WOD Swagger UI](https://wod.belgingur.is/api/v2/ui/). Here we will discuss only the high-level concepts required to understand and use the specific API end-points.
 
@@ -134,22 +142,17 @@ As of this writing, the upsteam point-forecast APIs are not as complete as the o
 
 Example: https://wod.belgingur.is/api/v2/data/point/upstream/global-gfs/latlon/64.132,-21.873/vars/air_temperature_at_2m_agl,wind_speed_at_10m_agl.json
 
-## Observation APIs
+### Plotting APIs
+
+**TODO**: document
+
+
+# Observation APIs
 
 There is a limited bug growing set of APIs for dealing with weather stations and observations. They are currently handled by a [separate truthy API server](https://wod.belgingur.is/api/v2/truthy/ui/) but work is underway to fold this into the main APIs.
 
 **TODO**: document further after [API merger](https://github.com/Belgingur/WOD/issues/813)
 
-## Meta-data APIs
+# Meta-data APIs
 
 **TODO**: document
-
-## Plotting APIs
-
-**TODO**: document
-
-## Contacting Belgingur
-
-For more information about the WOD System, licensing or getting access to the WOD APIs hosted by Belgingur, please e-mail us at belgingur@belgingur.eu
-
-In addition we have a [mailing-list for operational issues or significant updates](https://groups.google.com/forum/#!forum/wod-operations) where you can apply for membership.
