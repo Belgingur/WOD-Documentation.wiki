@@ -41,9 +41,6 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI](htt
 
 ## Removals
 
-#### Removed Features
-
-
 #### Removed API calls
 - API calls only used by Truthy Widget (removed in the previous release) have been removed:
 
