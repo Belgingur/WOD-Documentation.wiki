@@ -112,6 +112,7 @@ content-length: 232
 }
 ```
 
+
 # Point-Forecast APIs
 
 There is a number of APIs for accessing weather forecast data and the complete list is in the [WOD Swagger UI](https://wod.belgingur.is/api/v2/ui/). Here we will discuss only the high-level concepts required to understand and use the specific API end-points.
@@ -211,7 +212,7 @@ curl https://wod.belgingur.is/api/v2/data/meta/variables/schedule/natlantic-10-2
 }
 ```
 
-Notice that this response adds a `context` section to tell us what forecast it applies to, and that each variable has a `cost` field indicating how much effort it takes for the server to produce that variable. The cost depends heavily on which variables are stored for the particular forecast and which need to be calculated in each call, so it is not available in the earlier call. If you find yourself making frequent requests for expensive variables, perhaps talk to Belgingur about optimising access to that variable.
+Notice that this response adds a `context` section to tell us what forecast it applies to, and that each variable has a `cost` field indicating how much effort it takes for the server to produce that variable. The cost depends heavily on which variables are stored for the particular forecast and which need to be calculated on the fly, so it is not available in the earlier call. If you find yourself making frequent requests for expensive variables, perhaps talk to Belgingur about optimising access to that variable.
 
 The `@meteogram` argument in the point-forecast API calls in the examples above can now be replaced with an explicit list of variables.
 
@@ -219,21 +220,21 @@ Example: https://wod.belgingur.is/api/v2/data/point/schedule/natlantic-10-2/all/
 
 #### Units
 
-The units for each variable are specified in the same way as in the WRF model with a space separated list of `unit±power` to indicate the product of those units to those powers. So `kg m-2` means km/m²
+The units for each variable are specified in the same way as in the WRF model output with a space separated list of `unit±power` to indicate the product of those units to those powers. So `kg m-2` means kg/m²
 
 #### Native WRF Variables
 
-In addition to the WOD variable names, the WRF variables can also be queried directly, even though we don't list them with the available variables. So this request will work but not be nearly as useful
+In addition to the WOD variable names, the WRF variables can also be queried directly, even though we don't list them explicitly with the available variables. So this request will work but not be nearly as useful:
 
 https://wod.belgingur.is/api/v2/data/point/schedule/natlantic-10-2/all/latlon/64.132,-21.873/vars/T2,U10,V10,GLW.json
 
 #### Derived Variables
 
-Many WOD variables are simply aliases for variables that are output directly by the WRF model, such as `relative_humidity_at_2m_agl`, which is the exact same thing as the `RH2` variable from WRF. However, most variables are derived from other variables in variously complex ways. The simplest form is `air_temperature_at_2m_agl` which is derived from the `T2` WRF variable but the units are changed from `K` to `°C`. Somewhat more complex examples is wind_from_direction_at_10m`agl` which is derived from `U10`, `V10`, `SINALPHA` and `COSALPHA` variables from WRF. Other avariables have much more complex derivations via multiple intermediate variables.
+Many WOD variables are simply aliases for variables that are output directly by the WRF model, such as `relative_humidity_at_2m_agl`, which is the exact same thing as the `RH2` variable from WRF. However, most variables are derived from other variables in variously complex ways. The simplest form is `air_temperature_at_2m_agl` which is derived from the `T2` WRF variable but the units are changed from `K` to `°C`. A somewhat more complex example is `wind_from_direction_at_10m_agl` which is derived from the `U10`, `V10`, `SINALPHA` and `COSALPHA` variables from WRF. Other avariables have much more complex derivations via multiple intermediate variables and certain variables have multiple alternative derivations depending on which input variables are available.
 
 #### Variable Levels and Interpolation
 
-You will have noticed that many of the variable names end with something like `_at_2m_agl` which means that the variable describes the conditions at 2 meters above ground level. The full list of such suffixes, for some number `n`, is:
+You will have noticed that many of the variable names end with something like `_at_2m_agl` which means that the variable describes conditions at 2 meters above ground level. The full list of such suffixes, for some number `n`, is:
 
 - `_at_{n}m_agl` for meters above ground level
 - `_at_{n}ft_agl` for feet above ground level
@@ -242,9 +243,12 @@ You will have noticed that many of the variable names end with something like `_
 - `_at_{n}hPa` for a particular pressure level
 - `_at_{n}z` for a particular sigma level in model output
 
-Some of these variables are stored or calculated directly at that level and will be listed in the variables available for a particular forecast. Other variables are available as **3D variables** and need to be **interpolated** onto the particular level. In that case the variables will be listed without any level in the name and with the `height=true`.
+Some of these variables are stored or calculated directly at that level and will be listed in the variables available for a particular forecast. Other variables are available as **3D variables** and need to be **interpolated** onto the particular level. In that case the variables will be listed without any level in the name and with the `vertical=true`.
 
-Interpolating variables on the fly is an expensive operation which is reflected in the cost attribute of the 3D variable that they would be interpolated from.
+Variables can't be interpolated to levels below the lowest sigma level, the height of which depends on the particular forecast configuration and atmospheric conditions. To see the exact height, request the `geopotential_height_at_0z` variable.
+
+Note that onterpolating variables on the fly is an expensive operation which is reflected in the cost attribute of the 3D variable that they would be interpolated from.
+
 
 ## Plotting APIs
 
@@ -256,6 +260,7 @@ Interpolating variables on the fly is an expensive operation which is reflected 
 There is a limited bug growing set of APIs for dealing with weather stations and observations. They are currently handled by a [separate truthy API server](https://wod.belgingur.is/api/v2/truthy/ui/) but work is underway to fold this into the main APIs.
 
 **TODO**: document further after [API merger](https://github.com/Belgingur/WOD/issues/813)
+
 
 # Meta-data APIs
 
