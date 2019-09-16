@@ -85,7 +85,7 @@ When getting in touch with Belginur about any API problems, please include these
 
 ### Rate Limiting
 
-To protect Belgingur's servers from abuse we primarily ask that integrators keep in mind that certain requests can place a very large load on the servers, particularly if they require calculations to be performed on large four-dimensional model output variables.
+To protect Belgingur's servers from abuse we primarily ask that integrators keep in mind that certain requests can place a very large load on the servers, particularly if they require calculations to be performed on large 3D model output variables.
 
 In addition to this we have implemented rate-limiting of requests so that if requests are made in a tight loop the API will go through these steps:
 
@@ -116,7 +116,7 @@ content-length: 232
 
 There is a number of APIs for accessing weather forecast data and the complete list is in the [WOD Swagger UI](https://wod.belgingur.is/api/v2/ui/). Here we will discuss only the high-level concepts required to understand and use the specific API end-points.
 
-The examples given will be for variants of the [all-domain single-point forecast end-point](https://wod-ci.belgingur.is/api/v2/ui/?docExpansion=none#/data-point/get_data_point__forecast_type___forecast___domain__latlon__lat___lon__vars__vars___fmt_) to forecast for Belgingur HQ in Reykjavík and we will use the `@meteogram` variable list. See the the section on [meta-data APIs](#meta-data-apis) for how to find other forecasts to query and [WOD Variables](#wod-variables) for other variables to return.
+The examples given will be for variants of the [all-domain single-point forecast end-point](https://wod.belgingur.is/api/v2/ui/?docExpansion=none#/data-point/get_data_point__forecast_type___forecast___domain__latlon__lat___lon__vars__vars___fmt_) to forecast for Belgingur HQ in Reykjavík and we will use the `@meteogram` variable list. See the the section on [meta-data APIs](#meta-data-apis) for how to find other forecasts to query and [WOD Variables](#wod-variables) for other variables to return.
 
 ### Forecast Types and references
 
@@ -144,11 +144,9 @@ Example: https://wod.belgingur.is/api/v2/data/point/upstream/global-gfs/latlon/6
 
 ### WOD Variables
 
-Atmospheric conditions and other state is described as a number of variables including for temperature, wind-speed, etc. as we can see in the forecast request examples above.
+Atmospheric conditions and other state is described by a number of **variables** in the WOD System. This state includes obvious things like temperature, wind-speed and humidity, as well as less obvious ones including solar zenith angle and posix time.
 
-There are APIs in the [data-meta](https://wod-ci.belgingur.is/api/v2/ui/?docExpansion=none#/data-meta) section to list the variables available in various contexts.
-
-The simplest lists all variables known to the WOD API server (excluding   some low-level ones of little interest to integrators). It returns a very long list of variables and some meta-data about each.
+There are APIs in the [data-meta](https://wod.belgingur.is/api/v2/ui/?docExpansion=none#/data-meta) section to list the variables available in various contexts. The simplest of these lists all variables known to the WOD API server (excluding some low-level ones of little interest to integrators). It returns a very long list of variables and some meta-data about each.
 
 ```
 curl https://wod.belgingur.is/api/v2/data/meta/variables
@@ -177,7 +175,7 @@ curl https://wod.belgingur.is/api/v2/data/meta/variables
 }
 ```
 
-However, only a subset of these variables will be available for a particular forecast and this may change over time as we shrink the forecast data for long term storage. For this reason there are more specific APIs
+However, only a subset of these variables will be available for a particular forecast and this may change over time as we shrink the forecast data for long term storage. For this reason there are also more specific APIs.
 
 ```
 curl https://wod.belgingur.is/api/v2/data/meta/variables/schedule/natlantic-10-2/2
@@ -223,10 +221,6 @@ Example: https://wod.belgingur.is/api/v2/data/point/schedule/natlantic-10-2/all/
 
 The units for each variable are specified in the same way as in the WRF model with a space separated list of `unit±power` to indicate the product of those units to those powers. So `kg m-2` means km/m²
 
-#### Variable Names
-
-**TODO**: document
-
 #### Native WRF Variables
 
 In addition to the WOD variable names, the WRF variables can also be queried directly, even though we don't list them with the available variables. So this request will work but not be nearly as useful
@@ -235,11 +229,22 @@ https://wod.belgingur.is/api/v2/data/point/schedule/natlantic-10-2/all/latlon/64
 
 #### Derived Variables
 
-**TODO**: document
+Many WOD variables are simply aliases for variables that are output directly by the WRF model, such as `relative_humidity_at_2m_agl`, which is the exact same thing as the `RH2` variable from WRF. However, most variables are derived from other variables in variously complex ways. The simplest form is `air_temperature_at_2m_agl` which is derived from the `T2` WRF variable but the units are changed from `K` to `°C`. Somewhat more complex examples is wind_from_direction_at_10m`agl` which is derived from `U10`, `V10`, `SINALPHA` and `COSALPHA` variables from WRF. Other avariables have much more complex derivations via multiple intermediate variables.
 
-#### Interpolated Variables
+#### Variable Levels and Interpolation
 
-**TODO**: document
+You will have noticed that many of the variable names end with something like `_at_2m_agl` which means that the variable describes the conditions at 2 meters above ground level. The full list of such suffixes, for some number `n`, is:
+
+- `_at_{n}m_agl` for meters above ground level
+- `_at_{n}ft_agl` for feet above ground level
+- `_at_{n}m_asl` for meters above sea level
+- `_at_{n}ft_asl` for feet above sea level
+- `_at_{n}hPa` for a particular pressure level
+- `_at_{n}z` for a particular sigma level in model output
+
+Some of these variables are stored or calculated directly at that level and will be listed in the variables available for a particular forecast. Other variables are available as **3D variables** and need to be **interpolated** onto the particular level. In that case the variables will be listed without any level in the name and with the `height=true`.
+
+Interpolating variables on the fly is an expensive operation which is reflected in the cost attribute of the 3D variable that they would be interpolated from.
 
 ## Plotting APIs
 
