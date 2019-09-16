@@ -112,11 +112,11 @@ content-length: 232
 }
 ```
 
-# Forecast APIs
+# Point-Forecast APIs
 
 There is a number of APIs for accessing weather forecast data and the complete list is in the [WOD Swagger UI](https://wod.belgingur.is/api/v2/ui/). Here we will discuss only the high-level concepts required to understand and use the specific API end-points.
 
-The examples given will be for variants of the [all-domain single-point forecast end-point](https://wod.belgingur.is/api/v2/ui/#!/data45point/get_data_point_forecast_type_forecast_all_latlon_lat_lon_vars_vars_fmt) to forecast for Belgingur HQ in Reykjavík and we will use the `@meteogram` variable list. See the the section on [meta-data APIs](#meta-data-apis) for how to find other forecasts and variables to return.
+The examples given will be for variants of the [all-domain single-point forecast end-point](https://wod-ci.belgingur.is/api/v2/ui/?docExpansion=none#/data-point/get_data_point__forecast_type___forecast___domain__latlon__lat___lon__vars__vars___fmt_) to forecast for Belgingur HQ in Reykjavík and we will use the `@meteogram` variable list. See the the section on [meta-data APIs](#meta-data-apis) for how to find other forecasts to query and [WOD Variables](#wod-variables) for other variables to return.
 
 ### Forecast Types and references
 
@@ -142,7 +142,106 @@ As of this writing, the upsteam point-forecast APIs are not as complete as the o
 
 Example: https://wod.belgingur.is/api/v2/data/point/upstream/global-gfs/latlon/64.132,-21.873/vars/air_temperature_at_2m_agl,wind_speed_at_10m_agl.json
 
-### Plotting APIs
+### WOD Variables
+
+Atmospheric conditions and other state is described as a number of variables including for temperature, wind-speed, etc. as we can see in the forecast request examples above.
+
+There are APIs in the [data-meta](https://wod-ci.belgingur.is/api/v2/ui/?docExpansion=none#/data-meta) section to list the variables available in various contexts.
+
+The simplest lists all variables known to the WOD API server (excluding   some low-level ones of little interest to integrators). It returns a very long list of variables and some meta-data about each.
+
+```
+curl https://wod.belgingur.is/api/v2/data/meta/variables
+{
+  "context": {},
+  "variables": {
+    ...
+    "air_apparent_temperature_at_2m_agl": {
+      "decimals": 2,
+      "description": "Apparent temperature at 2m using wind-chill or heat-index as appropriate",
+      "max": 163.83,
+      "min": -163.83,
+      "type": "number",
+      "units": "C"
+    },
+    "air_density": {
+      "decimals": 4,
+      "description": "Specific weight of air",
+      "max": 2.1844,
+      "min": 0,
+      "type": "number",
+      "units": "kg m-3"
+    },
+    ...
+  }
+}
+```
+
+However, only a subset of these variables will be available for a particular forecast and this may change over time as we shrink the forecast data for long term storage. For this reason there are more specific APIs
+
+```
+curl https://wod.belgingur.is/api/v2/data/meta/variables/schedule/natlantic-10-2/2
+{
+  "context": {
+    "domain": 2,
+    "job": "20190916-100823-118a8c7f095b",
+    "schedule": "natlantic-10-2"
+  },
+  "variables": {
+    ...
+    "air_apparent_temperature_at_2m_agl": {
+      "cost": 8,
+      "decimals": 2,
+      "description": "Apparent temperature at 2m using wind-chill or heat-index as appropriate",
+      "max": 163.83,
+      "min": -163.83,
+      "type": "number",
+      "units": "C"
+    },
+    "air_density": {
+      "cost": 101,
+      "decimals": 4,
+      "description": "Specific weight of air",
+      "max": 2.1844,
+      "min": 0,
+      "type": "number",
+      "units": "kg m-3",
+      "vertical": true
+    },
+    ...
+  }
+}
+```
+
+Notice that this response adds a `context` section to tell us what forecast it applies to, and that each variable has a `cost` field indicating how much effort it takes for the server to produce that variable. The cost depends heavily on which variables are stored for the particular forecast and which need to be calculated in each call, so it is not available in the earlier call. If you find yourself making frequent requests for expensive variables, perhaps talk to Belgingur about optimising access to that variable.
+
+The `@meteogram` argument in the point-forecast API calls in the examples above can now be replaced with an explicit list of variables.
+
+Example: https://wod.belgingur.is/api/v2/data/point/schedule/natlantic-10-2/all/latlon/64.132,-21.873/vars/air_temperature_at_2m_agl,wind_speed_at_10m_agl,solar_irradiance_tracked.json
+
+#### Units
+
+The units for each variable are specified in the same way as in the WRF model with a space separated list of `unit±power` to indicate the product of those units to those powers. So `kg m-2` means km/m²
+
+#### Variable Names
+
+**TODO**: document
+
+#### Native WRF Variables
+
+In addition to the WOD variable names, the WRF variables can also be queried directly, even though we don't list them with the available variables. So this request will work but not be nearly as useful
+
+https://wod.belgingur.is/api/v2/data/point/schedule/natlantic-10-2/all/latlon/64.132,-21.873/vars/T2,U10,V10,GLW.json
+
+#### Derived Variables
+
+**TODO**: document
+
+#### Interpolated Variables
+
+**TODO**: document
+
+## Plotting APIs
 
 **TODO**: document
 
