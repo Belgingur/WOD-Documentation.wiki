@@ -150,7 +150,7 @@ Atmospheric conditions and other state is described by a number of **variables**
 There are APIs in the [`data-meta`](https://wod.belgingur.is/api/v2/ui/?docExpansion=none#/data-meta) section to list the variables available in various contexts. The simplest of these lists all variables known to the WOD API server (excluding some low-level ones of little interest to integrators). It returns a very long list of variables and some meta-data about each.
 
 ```
-curl https://wod.belgingur.is/api/v2/data/meta/variables
+$ curl https://wod.belgingur.is/api/v2/data/meta/variables
 {
   "context": {},
   "variables": {
@@ -179,7 +179,7 @@ curl https://wod.belgingur.is/api/v2/data/meta/variables
 However, only a subset of these variables will be available for a particular forecast and this may change over time as we shrink the forecast data for long term storage. For this reason there are also more specific APIs.
 
 ```
-curl https://wod.belgingur.is/api/v2/data/meta/variables/schedule/natlantic-10-2/2
+$ curl https://wod.belgingur.is/api/v2/data/meta/variables/schedule/natlantic-10-2/2
 {
   "context": {
     "domain": 2,
@@ -267,7 +267,7 @@ The WOD APIs also give access to weather observations at certain weather station
 
 This example lists all weather stations in Reykjavík, Iceland:
 ```
-https://wod.belgingur.is/api/v2/observation/station/bounding_box/bottom_left/64,-22.5/top_right/64.2,-21.5/data.json
+$ curl https://wod.belgingur.is/api/v2/observation/station/bounding_box/bottom_left/64,-22.5/top_right/64.2,-21.5/data.json
 {
   "bounding_box": {
     "bl_lat": 64,
@@ -311,8 +311,85 @@ https://wod.belgingur.is/api/v2/observation/station/bounding_box/bottom_left/64,
 }
 ```
 
-This gives a `lat,lon` position for each station and a `ref` value which is used to refer to the station in all APIs and configurations. Some will have an ID with the World Meteorlogical Organisation and other meta-data.
+This gives a `lat,lon` position for each station and a `ref` value which is used to refer to the station in all APIs and configurations. Some will have an ID with the [World Meteorlogical Organisation](https://public.wmo.int/en) and other meta-data documented in the [TODO#: Swagger Model]().
+
+
+We can now build an API request for observation data from one of these stations:
+
+```
+$ curl https://wod.belgingur.is/api/v2/observation/data/is.vegagerdin.14/vars/air_temperature,wind_speed/dates/2019-09-01,2019-09-02/data.json?frequency=180
+{
+  "created_at": "2019-09-17T18:22:08.203557+00:00",
+  "data": {
+    "air_temperature": [
+      7.787,
+      5.631,
+      6.639,
+      7.903,
+      8.63,
+      9.57,
+      9.41,
+      7.32,
+      7.469
+    ],
+    "wind_speed": [
+      4.546,
+      0.904,
+      6.183,
+      4.44,
+      4.74,
+      3.894,
+      5.615,
+      2.796,
+      4.088
+    ]
+  },
+  "end_date": "2019-09-02T00:00:00+00:00",
+  "start_date": "2019-09-01T00:00:00+00:00",
+  "station_ref": "is.vegagerdin.14",
+  "time": [
+    "2019-09-01T00:00:00",
+    "2019-09-01T03:00:00",
+    "2019-09-01T06:00:00",
+    "2019-09-01T09:00:00",
+    "2019-09-01T12:00:00",
+    "2019-09-01T15:00:00",
+    "2019-09-01T18:00:00",
+    "2019-09-01T21:00:00",
+    "2019-09-02T00:00:00"
+  ]
+}
+```
+
+Notice that the variable names do not have surface information attached to them. Instead, the station has a `hag` attribute for height above ground. If missing we assume the standard levels of 2m AGL, 10m AGL or surface depending on the variable. The full list of observation variables is documented on [each API itself](https://wod-ci.belgingur.is/api/v2/ui/?docExpansion=none#/observations/get_observation_data__station__vars__vars__dates__start_date___end_date__data_json).
 
 # Meta-data APIs
 
-**TODO**: document
+Many APIs take a schedule or job arguments. These are the `ref` values of the corresponding objects which can be discivered by calls in the [meta](https://wod.belgingur.is/api/v2/ui/?docExpansion=none#/meta) sections.
+
+The most useful of these simply lists the active schedules in the system. The command below retrieves that list and extracts only the `ref` field from each of them. 
+
+```
+$ curl https://wod.belgingur.is/api/v2/meta/schedule | jq '.[].ref'
+"uganda-9-3"
+"tls-9-3-1"
+"sweurope-pt-10-2"
+"sweurope-10-2"
+"senegal-9-3"
+"samoan-islands-9-3"
+"samerica-cfs00"
+"nweurope-5-1"
+"natlantic-10-2"
+"moz-12-4"
+"manila-9-3"
+"island-volcano-3"
+"island-5-1-42s-unstable"
+"island-5-1"
+"fogo-volcano-5"
+"fiji-9-3"
+"cook-islands-9-3-1"
+"centraleurope-10-2"
+"cebu-camotes-9-3"
+"brazil-b-10day"
+```
+
