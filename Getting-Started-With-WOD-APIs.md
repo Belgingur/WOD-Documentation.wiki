@@ -367,10 +367,11 @@ Notice that the variable names do not have surface information attached to them.
 
 Many APIs take a schedule or job arguments. These are the `ref` values of the corresponding objects which can be discivered by calls in the [meta](https://wod.belgingur.is/api/v2/ui/?docExpansion=none#/meta) sections.
 
-The most useful of these simply lists the active schedules in the system. The command below retrieves that list and extracts only the `ref` field from each of them. 
+The most useful of these simply lists the active schedules in the system. The command below retrieves that list and extracts only the `ref` field from each of them. Note that this list is not static, that not all these schedules are production worthy and that access controls may change. You should select a schedule to use in cooperation with Belgingur.
 
 ```
 $ curl https://wod.belgingur.is/api/v2/meta/schedule | jq '.[].ref'
+
 "uganda-9-3"
 "tls-9-3-1"
 "sweurope-pt-10-2"
@@ -392,4 +393,3 @@ $ curl https://wod.belgingur.is/api/v2/meta/schedule | jq '.[].ref'
 "cebu-camotes-9-3"
 "brazil-b-10day"
 ```
-
