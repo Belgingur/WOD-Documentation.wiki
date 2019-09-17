@@ -250,9 +250,15 @@ Variables can't be interpolated to levels below the lowest sigma level, the heig
 Note that onterpolating variables on the fly is an expensive operation which is reflected in the cost attribute of the 3D variable that they would be interpolated from.
 
 
-## Plotting APIs
+## Point-Plotting APIs
 
-**TODO**: document
+Very often the reson for requesting a point-forecast is to plot a meteogram or a wavegram or similar. In the [plot-point](https://wod.belgingur.is/api/v2/ui/?docExpansion=none#/plot-point) section there are APIs to download the plots directly either as SVG or PNG images.
+
+Examples:
+- https://wod.belgingur.is/api/v2/plot/point/schedule/natlantic-10-2/all/latlon/64.132,-21.873/meteogram.svg
+- https://wod.belgingur.is/api/v2/plot/point/upstream/global-gwes/latlon/-35,16.5/spread_wavegram.svg
+
+Just be careful that the particular forecast needs to have the enough variables to generate the plot, so a wavegram can't be plotted from an atmospheric forecast.
 
 
 # Observation APIs
