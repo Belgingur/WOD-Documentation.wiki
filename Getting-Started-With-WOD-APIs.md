@@ -2,7 +2,7 @@
 
 Each WOD System Deployment comes with a set of APIs. These deployments can either be hosted by Belgingur or at customer premises. If you have a local deployment, please replace the hostname, forecast references and geographic points below with ones suitable for your deployment.
 
-The primary WOD API server hosted by Belgingur is **[wod.belgingur.is](https://wod.belgingur.is/api/v2/ui/)** and all examples will use that. There is also [wod-ci.belgingur.is](https://wod-ci.belgingur.is/api/v2/ui/) which is used for development and testing pre-release features.
+The primary WOD API server hosted by Belgingur is **[wod.belgingur.is](https://wod.belgingur.is/api/v2/ui/)** and all examples will use that. There is also [`wod-ci.belgingur.is`](https://wod-ci.belgingur.is/api/v2/ui/) which is used for development and testing pre-release features.
 
 ### API Updates
 
@@ -34,7 +34,7 @@ $ curl https://wod.belgingur.is/api/v2/ping
 {"detail":"401 Unauthorized: No authorization token provided","status":401,"title":"Unauthorized","type":"about:blank"}
 ```
 
-It can be helpful to pipe the API response though a utility such as [jq](https://stedolan.github.io/jq/) to make it more readable. In later examples the output may be shown as if it had been passed through `jq` and the headers dumped:
+It can be helpful to pipe the API response though a utility such as [`jq`](https://stedolan.github.io/jq/) to make it more readable. In later examples the output may be shown as if it had been passed through `jq` and the headers dumped:
 
 ```
 $ curl --dump-header /dev/stderr -s https://wod.belgingur.is/api/v2/ping | jq .
@@ -147,7 +147,7 @@ Example: https://wod.belgingur.is/api/v2/data/point/upstream/global-gfs/latlon/6
 
 Atmospheric conditions and other state is described by a number of **variables** in the WOD System. This state includes obvious things like temperature, wind-speed and humidity, as well as less obvious ones including solar zenith angle and posix time.
 
-There are APIs in the [data-meta](https://wod.belgingur.is/api/v2/ui/?docExpansion=none#/data-meta) section to list the variables available in various contexts. The simplest of these lists all variables known to the WOD API server (excluding some low-level ones of little interest to integrators). It returns a very long list of variables and some meta-data about each.
+There are APIs in the [`data-meta`](https://wod.belgingur.is/api/v2/ui/?docExpansion=none#/data-meta) section to list the variables available in various contexts. The simplest of these lists all variables known to the WOD API server (excluding some low-level ones of little interest to integrators). It returns a very long list of variables and some meta-data about each.
 
 ```
 curl https://wod.belgingur.is/api/v2/data/meta/variables
@@ -243,7 +243,7 @@ You will have noticed that many of the variable names end with something like `_
 - `_at_{n}hPa` for a particular pressure level
 - `_at_{n}z` for a particular sigma level in model output
 
-Some of these variables are stored or calculated directly at that level and will be listed in the variables available for a particular forecast. Other variables are available as **3D variables** and need to be **interpolated** onto the particular level. In that case the variables will be listed without any level in the name and with the `vertical=true`.
+Some of these variables are stored or calculated directly at that level and will be listed in the variables available for a particular forecast. Other variables are available as **3D variables** and need to be **interpolated** onto the particular level. In that case the variables will be listed without any level in the name and with `vertical=true`.
 
 Variables can't be interpolated to levels below the lowest sigma level, the height of which depends on the particular forecast configuration and atmospheric conditions. To see the exact height, request the `geopotential_height_at_0z` variable.
 
@@ -252,7 +252,7 @@ Note that onterpolating variables on the fly is an expensive operation which is 
 
 ## Point-Plotting APIs
 
-Very often the reson for requesting a point-forecast is to plot a meteogram or a wavegram or similar. In the [plot-point](https://wod.belgingur.is/api/v2/ui/?docExpansion=none#/plot-point) section there are APIs to download the plots directly either as SVG or PNG images.
+Very often the reson for requesting a point-forecast is to plot a meteogram or a wavegram or similar. In the [`plot-point`](https://wod.belgingur.is/api/v2/ui/?docExpansion=none#/plot-point) section there are APIs to download the plots directly either as SVG or PNG images.
 
 Examples:
 - https://wod.belgingur.is/api/v2/plot/point/schedule/natlantic-10-2/all/latlon/64.132,-21.873/meteogram.svg
@@ -263,10 +263,55 @@ Just be careful that the particular forecast needs to have the enough variables 
 
 # Observation APIs
 
-There is a limited bug growing set of APIs for dealing with weather stations and observations. They are currently handled by a [separate truthy API server](https://wod.belgingur.is/api/v2/truthy/ui/) but work is underway to fold this into the main APIs.
+The WOD APIs also give access to weather observations at certain weather stations in the [`observations`](https://wod.belgingur.is/api/v2/ui/?docExpansion=none#/observations) section
 
-**TODO**: document further after [API merger](https://github.com/Belgingur/WOD/issues/813)
+This example lists all weather stations in Reykjavík, Iceland:
+```
+https://wod.belgingur.is/api/v2/observation/station/bounding_box/bottom_left/64,-22.5/top_right/64.2,-21.5/data.json
+{
+  "bounding_box": {
+    "bl_lat": 64,
+    "bl_lon": -22.5,
+    "tr_lat": 64.2,
+    "tr_lon": -21.5
+  },
+  "stations": [
+    {
+      "hag": null,
+      "has": 61,
+      "lat": 64.13,
+      "lon": -21.9,
+      "name": "BIRK",
+      "provider_ref": "madis.other-mtr",
+      "ref": "madis.other-mtr.birk",
+      "ref_wmo": null
+    },
+    {
+      "hag": null,
+      "has": 139,
+      "lat": 64.0855,
+      "lon": -21.8198,
+      "name": "D2431",
+      "provider_ref": "madis.aprswxnet",
+      "ref": "madis.aprswxnet.d2431",
+      "ref_wmo": null
+    },
+    {
+      "hag": null,
+      "has": 25,
+      "lat": 64.0024,
+      "lon": -22.2298,
+      "name": "Reykjanesbraut",
+      "provider_ref": "is.vegagerdin",
+      "ref": "is.vegagerdin.14",
+      "ref_wmo": 4822
+    },
+    ...
+  }
+}
+```
 
+This gives a `lat,lon` position for each station and a `ref` value which is used to refer to the station in all APIs and configurations. Some will have an ID with the World Meteorlogical Organisation and other meta-data.
 
 # Meta-data APIs
 
