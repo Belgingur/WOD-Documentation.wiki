@@ -1,7 +1,9 @@
 This page lists changes in each WOD release which are of interest to integrators and API users.
 
-- [[Changes 2019-lhotse]]
-- [[Changes 2019-marmolada]]
-- [[Changes 2019-newtontoppen]]
+- [[Changes 2019-newtontoppen]] (unreleased)
+- [[Changes 2019-marmolada]] (2019-09-18 )
+- [[Changes 2019-lhotse]] (2019-09-01)
+
+---
 
 Copy the [[Change Log Template]] to start a Change Log for a new release.
