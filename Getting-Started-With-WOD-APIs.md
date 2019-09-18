@@ -1,22 +1,27 @@
 # Overview
 
-Each WOD System Deployment comes with a set of APIs. These deployments can either be hosted by Belgingur or at customer premises. If you have a local deployment, please replace the hostname, forecast references and geographic points below with ones suitable for your deployment.
+The Weather On Demand (WOD) System, supported by [Belgingur ehf](https://belgingur.eu/), comes with a set of APIs suitable for many different applications and integrators. 
+
+WOD System deployments can either be hosted by Belgingur or at customer premises. If you have a local deployment, please replace the hostname, forecast references and geographic points below with ones suitable for your deployment.
 
 The primary WOD API server hosted by Belgingur is **[wod.belgingur.is](https://wod.belgingur.is/api/v2/ui/)** and all examples will use that. There is also [`wod-ci.belgingur.is`](https://wod-ci.belgingur.is/api/v2/ui/) which is used for development and testing pre-release features.
 
+
 ### API Updates
 
-The WOD System is usually updated every 2-3 weeks and the hosted API server is then updated with the new version. At customer premises, the update schedule depends on the agreement in place with Belgingur.
+The WOD System is usually updated once a month and the hosted API server is then updated with the new version. At customer premises, the update schedule depends on the agreement in place with Belgingur.
 
-WOD Versions are named by the year and then a code-name for the release chosen so that alphabetic and chronological orderings are the same. When this is written the current release is `2019-lhotse` and we are about to release `2019-marmalada`.
+WOD Versions are named by the year and then a code-name for the release chosen so that alphabetic and chronological orderings are the same, for example `2019-lhotse`(current release) and `2019-marmalada` (next release).
 
-There are [[WOD API Change Logs]] where those changes in each release which are of interest to integrators are listed. This includes **breaking changes** as well as **deprecations** which will result in breking changes later, so it is worth scanning through with each release. A notification is sent out on the [WOD API Operations](https://groups.google.com/forum/#!forum/wod-operations) list when an update is made.
+There are [[WOD API Change Logs]] where those changes in each release which are of interest to integrators are listed. This includes **breaking changes** as well as **deprecations** which will result in breaking changes later, so it is worth scanning through with each release. A notification is sent out on the [WOD API Operations](https://groups.google.com/forum/#!forum/wod-operations) list when an update is made.
+
 
 ### Contacting Belgingur
 
 For more information about the WOD System, licensing or getting access to the WOD APIs hosted by Belgingur, please e-mail us at belgingur@belgingur.eu
 
 In addition we have a [mailing-list for operational issues or significant updates](https://groups.google.com/forum/#!forum/wod-operations) where you can apply for membership.
+
 
 
 # Accessing the APIs
@@ -54,6 +59,7 @@ access-control-allow-origin: *
 }
 ```
 
+
 ### Authentication
 
 Most API end-points require authentication to access. The only exceptions are APIs accessed by web applications running on end-user's machines and we are working on a token-based approach to restricting access even there. The previous example shows what happens when APIs are accessed without credentials.
@@ -73,15 +79,17 @@ $ curl --user "$client_id:$client_key" https://wod.belgingur.is/api/v2/ping
 
 In later examples we will omit the authentication as it is entirely repetitive.
 
+
 ### Tracing and Debugging
 
-Each WOD API response includes certain custom headers which are useful for identifying any porblems.
+Each WOD API response includes certain custom headers which are useful for identifying any problems.
 
 * `x-wod-cache-status: MISS` indicates whether the request could be served from the server's HTTP cache. In this case it couldn't, but other values include `HIT` and `EXPIRED`.
 * `x-wod-request-id: 24e5066bba994d9b` is the unique ID of this request which allows Belgingur to link it to any problems or processing that was caused by this request. It will also be linked with the `client_id` in the logs.
 * `x-wod-version: 2019-katla#93fe070` gives the exact version of the WOD code that the server is running. It shows the release name (or `master` when running a development version) as well as the code version hash in case the code was updated without changing the release name (especially on `master`). The release names are constructed to be in alphabetical order over time.
 
 When getting in touch with Belginur about any API problems, please include these headers if at all possible.
+
 
 ### Rate Limiting
 
@@ -113,11 +121,13 @@ content-length: 232
 ```
 
 
+
 # Point-Forecast APIs
 
 There is a number of APIs for accessing weather forecast data and the complete list is in the [WOD Swagger UI](https://wod.belgingur.is/api/v2/ui/). Here we will discuss only the high-level concepts required to understand and use the specific API end-points.
 
 The examples given will be for variants of the [all-domain single-point forecast end-point](https://wod.belgingur.is/api/v2/ui/?docExpansion=none#/data-point/get_data_point__forecast_type___forecast___domain__latlon__lat___lon__vars__vars___fmt_) to forecast for Belgingur HQ in Reykjavík and we will use the `@meteogram` variable list. See the the section on [meta-data APIs](#meta-data-apis) for how to find other forecasts to query and [WOD Variables](#wod-variables) for other variables to return.
+
 
 ### Forecast Types and references
 
@@ -125,7 +135,7 @@ The WOD System works with 3 types of forecasts and certain APIs expect a forecas
 
 #### Schedule
 
-A `schedule` is a forecast run in the WOD System and scheduled to repeat regularly. This can happen every 6 hours, daily or weekly depending on the schedule's configuration. Referencing the schedule causes the WOD APIs to produce the latest available data for any forecast job that has been run from this schedule or even to combine an on-going job, for the absolute latest data, with an earlier completed job for longer reach. The details depend on the particular API.
+A `schedule` is a forecast run in the WOD System and scheduled to repeat regularly. This can happen every 6 hours, daily or weekly depending on the schedule's configuration. Referencing the schedule causes the WOD APIs to produce the latest available data for any forecast job (see below) that has been run from this schedule or even to combine an on-going job, for the absolute latest data, with an earlier completed job for longer reach. The details depend on the particular API.
 
 Example: https://wod.belgingur.is/api/v2/data/point/schedule/natlantic-10-2/all/latlon/64.132,-21.873/vars/@meteogram.json
 
@@ -139,9 +149,90 @@ Example: https://wod.belgingur.is/api/v2/data/point/job/20190826-221312-19cfdfb7
 
 An `upstream` forecast is one that the WOD System acquires from external sources and makes available through the WOD APIs. It depends on the particular deployment which upstream forecasts are configured but `global-gfs` is commonly available.
 
-As of this writing, the upsteam point-forecast APIs are not as complete as the ones for returning WOD forecast data and in particular fewer variables are available.
+As of this writing, the upstream point-forecast APIs are not as complete as the ones for returning WOD forecast data and in particular fewer variables are available.
 
 Example: https://wod.belgingur.is/api/v2/data/point/upstream/global-gfs/latlon/64.132,-21.873/vars/air_temperature_at_2m_agl,wind_speed_at_10m_agl.json
+
+
+### Forecast Domains
+
+WOD forecasts are often configured with multiple nested **domains**, where higher-resolution domains are embedded in larger and/or longer-lasting domains. These domains are then numbered from `1` for the largest domain.
+
+In many APIs, data can be requested from a particular domain, or for `all` domains, in which case data is taken from the highest-resolution domain containing the point and combined with data from outer domains as needed.
+
+**Examples:**
+- https://wod.belgingur.is/api/v2/data/point/schedule/natlantic-10-2/all/latlon/64.132,-21.873/vars/@meteogram.json
+- https://wod.belgingur.is/api/v2/data/point/schedule/natlantic-10-2/1/latlon/64.132,-21.873/vars/@meteogram.json
+- https://wod.belgingur.is/api/v2/data/point/schedule/natlantic-10-2/2/latlon/64.132,-21.873/vars/@meteogram.json
+
+
+### Forecast Response meta-data
+
+The responses contain extensive meta-data showing exactly where the data is taken from including the model resolution and the source for the upstream weather data used.
+
+This example shows a running forecast with data taken from domain 2 of the new job at 2.5km resolution, then domain 2 of an older job and finally domain 1 of the older job at 12.5km resolution.
+```
+"sections": [
+  {
+    "domain": 2,
+    "job": "20190918-044808-5c3a5c65f6c8",
+    "model": {
+      "name": "WRF",
+      "publisher": "Belgingur",
+      "publisher_url": "http://belgingur.eu/",
+      "resolution": "2.5 km",
+      "time_step": 60
+    },
+    "output_range": [0, 38],
+    "running": true,
+    "schedule": "brazil-a",
+    "timestamps": {
+      "analysis": "2019-09-18T00:00:00+00:00",
+      "domain": {"end": "2019-09-23T00:00:00+00:00", "start": "2019-09-18T00:00:00+00:00"},
+      "spinup": 180
+    },
+    "upstream": {
+      "name": "GFS",
+      "publisher": "NOAA",
+      "publisher_url": "https://nomads.ncep.noaa.gov/cgi-bin/filter_gfs_0p25.pl",
+      "resolution": "0.25°",
+      "time_step": 180
+    }
+  },
+  {
+    "domain": 2,
+    "job": "20190917-044016-10fb4b4f00fc",
+    ...
+    "output_range": [39, 93],
+    "running": false,
+    "schedule": "brazil-a",
+    ...
+  },
+  {
+    "domain": 1,
+    "job": "20190917-044016-10fb4b4f00fc",
+    "model": {
+      "name": "WRF",
+      "publisher": "Belgingur",
+      "publisher_url": "http://belgingur.eu/",
+      "resolution": "12.5 km",
+      "time_step": 60
+    },
+    "output_range": [94, 225],
+    "running": false,
+    "schedule": "brazil-a",
+    "timestamps": {
+      "analysis": "2019-09-17T00:00:00+00:00",
+      "domain": {"end": "2019-09-27T12:00:00+00:00", "start": "2019-09-17T00:00:00+00:00"},
+      "spinup": 180
+    },
+    ...
+  }
+],
+```
+
+Each `section` in the above has an `output_range` showing which steps in the output data each section's meta-data applies to. So the three sections are for steps 0..38, 39..93 and 94..225 respectively.
+
 
 ### WOD Variables
 
@@ -230,7 +321,7 @@ https://wod.belgingur.is/api/v2/data/point/schedule/natlantic-10-2/all/latlon/64
 
 #### Derived Variables
 
-Many WOD variables are simply aliases for variables that are output directly by the WRF model, such as `relative_humidity_at_2m_agl`, which is the exact same thing as the `RH2` variable from WRF. However, most variables are derived from other variables in variously complex ways. The simplest form is `air_temperature_at_2m_agl` which is derived from the `T2` WRF variable but the units are changed from `K` to `°C`. A somewhat more complex example is `wind_from_direction_at_10m_agl` which is derived from the `U10`, `V10`, `SINALPHA` and `COSALPHA` variables from WRF. Other avariables have much more complex derivations via multiple intermediate variables and certain variables have multiple alternative derivations depending on which input variables are available.
+Many WOD variables are simply aliases for variables that are output directly by the WRF model, such as `relative_humidity_at_2m_agl`, which is the exact same thing as the `RH2` variable from WRF. However, most variables are derived from other variables in variously complex ways. The simplest form is `air_temperature_at_2m_agl` which is derived from the `T2` WRF variable but the units are changed from `K` to `°C`. A somewhat more complex example is `wind_from_direction_at_10m_agl` which is derived from the `U10`, `V10`, `SINALPHA` and `COSALPHA` variables from WRF. Other variables have much more complex derivations via multiple intermediate variables and certain variables have multiple alternative derivations depending on which input variables are available.
 
 #### Variable Levels and Interpolation
 
@@ -245,20 +336,35 @@ You will have noticed that many of the variable names end with something like `_
 
 Some of these variables are stored or calculated directly at that level and will be listed in the variables available for a particular forecast. Other variables are available as **3D variables** and need to be **interpolated** onto the particular level. In that case the variables will be listed without any level in the name and with `vertical=true`.
 
-Variables can't be interpolated to levels below the lowest sigma level, the height of which depends on the particular forecast configuration and atmospheric conditions. To see the exact height, request the `geopotential_height_at_0z` variable.
+Variables can't be interpolated to levels below the lowest sigma level, the height of which depends on the particular forecast configuration and atmospheric conditions, usually about 20-40m. To see the exact height, request the `geopotential_height_at_0z` variable.
 
-Note that onterpolating variables on the fly is an expensive operation which is reflected in the cost attribute of the 3D variable that they would be interpolated from.
+Note that interpolating variables on the fly is an expensive operation which is reflected in the cost attribute of the 3D variable that they would be interpolated from.
+
+
+
+## Multi-point requests
+
+There are APIs which require more arguments passed to them than can fit in the URL and so the arguments need to be POSTed in. An example of this is the [multi-point forecast API](https://wod-ci.belgingur.is/api/v2/ui/?docExpansion=none#/data-point/post_data_point__forecast_type___forecast___domain__multipoint__fmt_). This example shows how to do this with the `curl` utility.Note 
+
+Example:
+```
+curl -X POST --header 'Content-Type: application/json' -d '{"variables":["air_temperature_at_2m_agl","lwe_precipitation_rate"],"points":[{"lat":64.132,"lon":-21.873,"ref":"Belgingur-HQ"},{"lat":64.649,"lon":-17.534,"ref":"Bárðabunga"}]}' 'https://wod.belgingur.is/api/v2/data/point/schedule/natlantic-10-2/2/multipoint.json'
+```
+
+The output is too large to show here.
+
 
 
 ## Point-Plotting APIs
 
-Very often the reson for requesting a point-forecast is to plot a meteogram or a wavegram or similar. In the [`plot-point`](https://wod.belgingur.is/api/v2/ui/?docExpansion=none#/plot-point) section there are APIs to download the plots directly either as SVG or PNG images.
+Very often the reason for requesting a point-forecast is to plot a meteogram or a wavegram or similar. In the [`plot-point`](https://wod.belgingur.is/api/v2/ui/?docExpansion=none#/plot-point) section there are APIs to download the plots directly either as SVG or PNG images.
 
 Examples:
 - https://wod.belgingur.is/api/v2/plot/point/schedule/natlantic-10-2/all/latlon/64.132,-21.873/meteogram.svg
 - https://wod.belgingur.is/api/v2/plot/point/upstream/global-gwes/latlon/-35,16.5/spread_wavegram.svg
 
 Just be careful that the particular forecast needs to have the enough variables to generate the plot, so a wavegram can't be plotted from an atmospheric forecast.
+
 
 
 # Observation APIs
@@ -363,9 +469,11 @@ $ curl https://wod.belgingur.is/api/v2/observation/data/is.vegagerdin.14/vars/ai
 
 Notice that the variable names do not have surface information attached to them. Instead, the station has a `hag` attribute for height above ground. If missing we assume the standard levels of 2m AGL, 10m AGL or surface depending on the variable. The full list of observation variables is documented on [each API itself](https://wod-ci.belgingur.is/api/v2/ui/?docExpansion=none#/observations/get_observation_data__station__vars__vars__dates__start_date___end_date__data_json).
 
+
+
 # Meta-data APIs
 
-Many APIs take a schedule or job arguments. These are the `ref` values of the corresponding objects which can be discivered by calls in the [meta](https://wod.belgingur.is/api/v2/ui/?docExpansion=none#/meta) sections.
+Many APIs take a schedule or job arguments. These are the `ref` values of the corresponding objects which can be discovered by calls in the [meta](https://wod.belgingur.is/api/v2/ui/?docExpansion=none#/meta) sections.
 
 The most useful of these simply lists the active schedules in the system. The command below retrieves that list and extracts only the `ref` field from each of them. Note that this list is not static, that not all these schedules are production worthy and that access controls may change. You should select a schedule to use in cooperation with Belgingur.
 
@@ -393,3 +501,26 @@ $ curl https://wod.belgingur.is/api/v2/meta/schedule | jq '.[].ref'
 "cebu-camotes-9-3"
 "brazil-b-10day"
 ```
+
+Another frequently used meta-data API lists the available jobs for a given schedule. Those jobs can then be used to request data from these older forecasts.:
+```
+$ curl https://wod.belgingur.is/api/v2/meta/schedule/natlantic-10-2/jobs?page_limit=5 | jq 'map({job:.ref, analysis:.analysis})'
+[{
+    "job": "20190917-222010-1f46e9524204",
+    "analysis": "2019-09-17T18:00:00+00:00"
+},{
+    "job": "20190917-161801-22b606f346f3",
+    "analysis": "2019-09-17T12:00:00+00:00"
+},{
+    "job": "20190917-100816-72b22d6afb25",
+    "analysis": "2019-09-17T06:00:00+00:00"
+},{
+    "job": "20190916-220903-f1f2ba3ce0b5",
+    "analysis": "2019-09-16T18:00:00+00:00"
+},{
+    "job": "20190916-160938-148bf33e4889",
+    "analysis": "2019-09-16T12:00:00+00:00"
+}]
+```
+
+If you don't use `jq` to extract particular fields then there is a lot of additional information returned about each schedule and job.
