@@ -7,12 +7,11 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI](htt
 
 #### New API calls
 
-- `GET /foo/bar` does amazing new things
+- `POST multipoint` now has a new version which allows requests to `all` domains as well as concrete domain and returns data in extended format, similar to the one in single-point `GET` requests. This new data format will replace the current `multipoint` response format in future releases:
+    - `POST /data/point/{forecast_type}/{forecast}/{domain}/multipoint/new.{fmt}`
+    - `POST /data/point/{forecast_type}/{forecast}/{domain}/duration/{duration}/{duration_unit}/multipoint/new.{fmt}`
 
-- These end-points have been added for doing new and wondrous things:
 
-    - `GET /hobbiton/bilbo`
-    - `GET /hobbiton/frodo`
 
 #### New WOD Variables
 
