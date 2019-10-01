@@ -17,6 +17,7 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI](htt
 
 
 ## Breaking Changes
+- In point forecast responses, `output_range` in the forecast metadata now contains exclusive upper boundary instead of inclusive. That is, for indices `0, 1, 2, 3`, the `output_range` will now have value `[0, 4]` instead of `[0, 3]`.
 
 #### Renamed WOD Variables
 
