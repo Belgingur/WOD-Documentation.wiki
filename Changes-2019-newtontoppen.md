@@ -28,7 +28,7 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI](htt
 
 
 #### Removed API calls
-
+- The old URL versions of observations and stations requests (`api/v2/truthy/*`) are removed and only the new ones `api/v2/observation/*` are valid.
 
 
 ## Deprecations
