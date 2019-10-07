@@ -36,6 +36,6 @@ The old locations for the observations and stations APIs at `api/v2/truthy/*` ar
 #### Old Multi-Point Forecast API
 
 `POST /data/point/{forecast_type}/{forecast}/{domain}/multipoint` is deprecated and will be removed in the next version:
-  - In the next 3 weeks, all clients *must* migrate to the [new version](https://wod.belgingur.is/api/v2/ui/#/data-point/post_data_point__forecast_type___forecast___domain__multipoint_new__fmt_). It takes the exact same arguments but the response format has an array called **`forecast_data`** inserted as you'll see by calling it.
+  - In the next 3 weeks, all clients *must* migrate to the [new version](https://wod.belgingur.is/api/v2/ui/#/data-point/post_data_point__forecast_type___forecast___domain__multipoint_new__fmt_). It takes the exact same arguments but the response format has an array called `forecast_data` inserted as you'll see by calling it.
   - In the `2019-olympus` release, the old version will be replaced by the new version and both will exist for at least 3 weeks. During this time all clients *must* change their code to remove the `/new` from the path.
   - In the `2019-pikes` release the API at the `/new` location will be removed.
