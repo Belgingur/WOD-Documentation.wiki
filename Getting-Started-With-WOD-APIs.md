@@ -126,7 +126,7 @@ content-length: 232
 
 There is a number of APIs for accessing weather forecast data and the complete list is in the [WOD Swagger UI](https://wod.belgingur.is/api/v2/ui/). Here we will discuss only the high-level concepts required to understand and use the specific API end-points.
 
-The examples given will be for variants of the [all-domain single-point forecast end-point](https://wod.belgingur.is/api/v2/ui/?docExpansion=none#/data-point/get_data_point__forecast_type___forecast___domain__latlon__lat___lon__vars__vars___fmt_) to forecast for Belgingur HQ in Reykjavík and we will use the `@meteogram` variable list. See the the section on [meta-data APIs](#meta-data-apis) for how to find other forecasts to query and [WOD Variables](#wod-variables) for other variables to return.
+The examples given will be for variants of the [all-domain single-point forecast end-point](https://wod.belgingur.is/api/v2/ui/#/data-point/get_data_point__forecast_type___forecast___domain__latlon__lat___lon__vars__vars___fmt_) to forecast for Belgingur HQ in Reykjavík and we will use the `@meteogram` variable list. See the the section on [meta-data APIs](#meta-data-apis) for how to find other forecasts to query and [WOD Variables](#wod-variables) for other variables to return.
 
 
 ### Forecast Types and references
@@ -238,7 +238,7 @@ Each `section` in the above has an `output_range` showing which steps in the out
 
 Atmospheric conditions and other state is described by a number of **variables** in the WOD System. This state includes obvious things like temperature, wind-speed and humidity, as well as less obvious ones including solar zenith angle and posix time.
 
-There are APIs in the [`data-meta`](https://wod.belgingur.is/api/v2/ui/?docExpansion=none#/data-meta) section to list the variables available in various contexts. The simplest of these lists all variables known to the WOD API server (excluding some low-level ones of little interest to integrators). It returns a very long list of variables and some meta-data about each.
+There are APIs in the [`data-meta`](https://wod.belgingur.is/api/v2/ui/#/data-meta) section to list the variables available in various contexts. The simplest of these lists all variables known to the WOD API server (excluding some low-level ones of little interest to integrators). It returns a very long list of variables and some meta-data about each.
 
 ```
 $ curl https://wod.belgingur.is/api/v2/data/meta/variables
@@ -344,7 +344,7 @@ Note that interpolating variables on the fly is an expensive operation which is 
 
 ## Multi-point requests
 
-There are APIs which require more arguments passed to them than can fit in the URL and so the arguments need to be POSTed in. An example of this is the [multi-point forecast API](https://wod-ci.belgingur.is/api/v2/ui/?docExpansion=none#/data-point/post_data_point__forecast_type___forecast___domain__multipoint__fmt_). This example shows how to do this with the `curl` utility.Note 
+There are APIs which require more arguments passed to them than can fit in the URL and so the arguments need to be POSTed in. An example of this is the [multi-point forecast API](https://wod-ci.belgingur.is/api/v2/ui/#/data-point/post_data_point__forecast_type___forecast___domain__multipoint__fmt_). This example shows how to do this with the `curl` utility.Note 
 
 Example:
 ```
@@ -357,7 +357,7 @@ The output is too large to show here.
 
 ## Point-Plotting APIs
 
-Very often the reason for requesting a point-forecast is to plot a meteogram or a wavegram or similar. In the [`plot-point`](https://wod.belgingur.is/api/v2/ui/?docExpansion=none#/plot-point) section there are APIs to download the plots directly either as SVG or PNG images.
+Very often the reason for requesting a point-forecast is to plot a meteogram or a wavegram or similar. In the [`plot-point`](https://wod.belgingur.is/api/v2/ui/#/plot-point) section there are APIs to download the plots directly either as SVG or PNG images.
 
 Examples:
 - https://wod.belgingur.is/api/v2/plot/point/schedule/natlantic-10-2/all/latlon/64.132,-21.873/meteogram.svg
@@ -369,7 +369,7 @@ Just be careful that the particular forecast needs to have the enough variables 
 
 # Observation APIs
 
-The WOD APIs also give access to weather observations at certain weather stations in the [`observations`](https://wod.belgingur.is/api/v2/ui/?docExpansion=none#/observations) section
+The WOD APIs also give access to weather observations at certain weather stations in the [`observations`](https://wod.belgingur.is/api/v2/ui/#/observations) section
 
 This example lists all weather stations in Reykjavík, Iceland:
 ```
@@ -467,13 +467,13 @@ $ curl https://wod.belgingur.is/api/v2/observation/data/is.vegagerdin.14/vars/ai
 }
 ```
 
-Notice that the variable names do not have surface information attached to them. Instead, the station has a `hag` attribute for height above ground. If missing we assume the standard levels of 2m AGL, 10m AGL or surface depending on the variable. The full list of observation variables is documented on [each API itself](https://wod-ci.belgingur.is/api/v2/ui/?docExpansion=none#/observations/get_observation_data__station__vars__vars__dates__start_date___end_date__data_json).
+Notice that the variable names do not have surface information attached to them. Instead, the station has a `hag` attribute for height above ground. If missing we assume the standard levels of 2m AGL, 10m AGL or surface depending on the variable. The full list of observation variables is documented on [each API itself](https://wod-ci.belgingur.is/api/v2/ui/#/observations/get_observation_data__station__vars__vars__dates__start_date___end_date__data_json).
 
 
 
 # Meta-data APIs
 
-Many APIs take a schedule or job arguments. These are the `ref` values of the corresponding objects which can be discovered by calls in the [meta](https://wod.belgingur.is/api/v2/ui/?docExpansion=none#/meta) sections.
+Many APIs take a schedule or job arguments. These are the `ref` values of the corresponding objects which can be discovered by calls in the [meta](https://wod.belgingur.is/api/v2/ui/#/meta) sections.
 
 The most useful of these simply lists the active schedules in the system. The command below retrieves that list and extracts only the `ref` field from each of them. Note that this list is not static, that not all these schedules are production worthy and that access controls may change. You should select a schedule to use in cooperation with Belgingur.
 
