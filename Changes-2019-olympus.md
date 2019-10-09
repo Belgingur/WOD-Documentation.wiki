@@ -1,4 +1,4 @@
-This page lists client-visible changes introduced in the 2019-olympus release](https://github.com/orgs/Belgingur/projects/15). See also [Changes in other releases](https://github.com/Belgingur/WOD-Documentation/wiki/WOD-API-Change-Logs).
+This page lists client-visible changes introduced in the [2019-olympus release](https://github.com/orgs/Belgingur/projects/15). See also [Changes in other releases](https://github.com/Belgingur/WOD-Documentation/wiki/WOD-API-Change-Logs).
 
 For documentation of the APIs in question, please go to the [WOD Swagger UI](https://wod.belgingur.is/api/v2/ui/) page.
 
