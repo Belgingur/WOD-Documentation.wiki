@@ -5,16 +5,19 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI](htt
 
 ## New API Calls
 
-#### New Multi-Point Forecast API
-  - `POST /data/point/{forecast_type}/{forecast}/{domain}/multipoint/new.{fmt}`
-  - `POST /data/point/{forecast_type}/{forecast}/{domain}/duration/{duration}/{duration_unit}/multipoint/new.{fmt}`
+#### ~New Multi-Point Forecast API~
+
+  This API change has been reverted. An upcoming release will contain a change to the existing multipoint API which gives the same new features in a simpler structure which will be easier to migrate to.
+
+  - ~`POST /data/point/{forecast_type}/{forecast}/{domain}/multipoint/new.{fmt}`~
+  - ~`POST /data/point/{forecast_type}/{forecast}/{domain}/duration/{duration}/{duration_unit}/multipoint/new.{fmt}`~
 
   Improvements over the old API:
   - Allows requests to **`all` domains** as well as a **specific domain**
   - Returns a data in extended format with lots of **meta-data**, similar to the one in single-point `GET` requests.
   - Can return data in `CSV` format
 
-  This new data format will replace the current `multipoint` response format in future releases as described in the [Deprecations](#old-multi-point-forecast-api) below:
+  ~This new data format will replace the current `multipoint` response format in future releases as described in the [Deprecations](#old-multi-point-forecast-api) below.~
 
 
 ## Breaking API Changes
@@ -33,9 +36,6 @@ The old locations for the observations and stations APIs at `api/v2/truthy/*` ar
 
 ## Deprecated API calls
 
-#### Old Multi-Point Forecast API
+#### ~Old Multi-Point Forecast API~
 
-`POST /data/point/{forecast_type}/{forecast}/{domain}/multipoint` is deprecated and will be removed in the next version:
-  - In the next 3 weeks, all clients *must* migrate to the [new version](https://wod.belgingur.is/api/v2/ui/#/data-point/post_data_point__forecast_type___forecast___domain__multipoint_new__fmt_). It takes the exact same arguments but the response format has an array called `forecast_data` inserted as you'll see by calling it.
-  - In the `2019-olympus` release, the old version will be replaced by the new version and both will exist for at least 3 weeks. During this time all clients *must* change their code to remove the `/new` from the path.
-  - In the `2019-pikes` release the API at the `/new` location will be removed.
+The new API has been reverted and a simple migration plan will appear in an upcoming release.
