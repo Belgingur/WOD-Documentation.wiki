@@ -4,6 +4,9 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI](htt
 
 
 ## New API calls
+The `multipoint` POST APIs received an option to ask for "all" domains, which will result in data from outer domain being appended after the inner domain has been consumed. Analogous feature has already been provided in single-point GET APIs. Adding this option required a change in the response schema, to allow for multiple timelines and extended metadata about forecast fragments being joined together. For compatibility reasons with the previous multipoint version, `time` and `timestamps` fields are kept in those requests that ask for concrete domain number. These fields are now deprecated and will be removed after three months.
+
+**TODO**: Define openapi schema and link it here
 
 #### Amazing API:
 
@@ -36,3 +39,4 @@ These new variables have been added for the scientific discipline of necromancy:
 
 
 ## Deprecated API calls
+`time` and `timestamps` fields in multipoint APIs are now deprecated. Use times[0] and appropriate fields in `sections[0]` and `first_stale_time[0]` to replace them. The removal of the deprecated fields is planned on 15 January 2020.
