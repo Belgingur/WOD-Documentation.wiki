@@ -4,9 +4,7 @@ For documentation of the APIs in question, please go to the [WOD Swagger UI](htt
 
 
 ## New API calls
-The `multipoint` POST APIs received an option to ask for "all" domains, which will result in data from outer domain being appended after the inner domain has been consumed. Analogous feature has already been provided in single-point GET APIs. Adding this option required a change in the response schema, to allow for multiple timelines and extended metadata about forecast fragments being joined together. For compatibility reasons with the previous multipoint version, `time` and `timestamps` fields are kept in those requests that ask for concrete domain number. These fields are now deprecated and will be removed after three months.
-
-**TODO**: Define openapi schema and link it here
+The `multipoint` POST APIs received an option to ask for "all" domains, which will result in data from outer domain being appended after the inner domain has been consumed. Analogous feature has already been provided in single-point GET APIs. Adding this option required a change in the response schema, to allow for multiple timelines and extended metadata about forecast fragments being joined together. For compatibility reasons with the previous multipoint version, `time` and `timestamps` fields are kept in those requests that ask for concrete domain number. These fields are now deprecated and will be removed after three months. The new response schema can be found [here](https://wod.belgingur.is/api/v2/ui/#/data-point/post_data_point__forecast_type___forecast___domain__multipoint__fmt_) (see "schema" tab under response description).
 
 #### Amazing API:
 
