@@ -26,7 +26,7 @@ In addition we have a [mailing-list for operational issues or significant update
 
 # Accessing the APIs
 
-The WOD APIs are based on [Swagger](https://swagger.io/) and will in time be upgraded to [OpenAPI 3.0](https://swagger.io/specification/). This means that there is a [specification](https://wod.belgingur.is/api/v2/swagger.json) for the API which can be used by [client tools](https://swagger.io/tools/open-source/) and code generators to access the API.
+The WOD APIs are based on [OpenAPI 3.0](https://swagger.io/specification/). This means that there is a [specification](https://wod.belgingur.is/api/v2/openapi.json) for the API which can be used by [client tools](https://swagger.io/tools/open-source/) and code generators to access the API.
 
 One such tool is the **[WOD Swagger UI Page](https://wod.belgingur.is/api/v2/ui/)** which is based entirely on the specification. It is the primary way for integrators to access documentation about the API including the full list of APIs and the detailed documentation of each one. This document only covers high-level concepts.
 
