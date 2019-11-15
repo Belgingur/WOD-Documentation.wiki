@@ -1,4 +1,4 @@
-**This page lists client-visible changes introduced in the [2019-olympus release](https://github.com/orgs/Belgingur/projects/15) released 2019-11-05.**
+**This page lists client-visible changes introduced in the [2019-olympus release](https://github.com/orgs/Belgingur/projects/15) released 2019-11-05**
 
 See also:
 - [[Getting started with WOD APIs]]
