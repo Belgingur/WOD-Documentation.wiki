@@ -2,7 +2,7 @@
 
 See also:
 - [[Getting started with WOD APIs]]
-- [API Documentation and UI](https://wod.belgingur.is/api/v2/ui/) page.
+- [API Documentation and UI](https://wod.belgingur.is/api/v2/ui/)
 - [[WOD API Change Logs]] for other releases
 
 ### API Specification Update
