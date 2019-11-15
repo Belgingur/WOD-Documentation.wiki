@@ -1,6 +1,9 @@
-This page lists client-visible changes introduced in the [2019-newtontoppen release](https://github.com/orgs/Belgingur/projects/14). See also [Changes in other releases](https://github.com/Belgingur/WOD-Documentation/wiki/WOD-API-Change-Logs).
+**This page lists client-visible changes introduced in the [2019-newtontoppen release](https://github.com/orgs/Belgingur/projects/14) released 2019-10-09.**
 
-For documentation of the APIs in question, please go to the [WOD Swagger UI](https://wod.belgingur.is/api/v2/ui/) page.
+See also:
+- [[Getting started with WOD APIs]]
+- [Documentation and access to the APIs in question](https://wod.belgingur.is/api/v2/ui/) page.
+- [[WOD API Change Logs]] for other releases
 
 
 ## New API Calls
