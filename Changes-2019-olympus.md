@@ -1,6 +1,9 @@
-This page lists client-visible changes introduced in the [2019-olympus release](https://github.com/orgs/Belgingur/projects/15). See also [Changes in other releases](https://github.com/Belgingur/WOD-Documentation/wiki/WOD-API-Change-Logs).
+**This page lists client-visible changes introduced in the [2019-olympus release](https://github.com/orgs/Belgingur/projects/15) released 2019-11-05.**
 
-For documentation of the APIs in question, please go to the [WOD Swagger UI](https://wod.belgingur.is/api/v2/ui/) page.
+See also:
+- [[Getting started with WOD APIs]]
+- [Documentation and access to the APIs in question](https://wod.belgingur.is/api/v2/ui/) page.
+- [[WOD API Change Logs]] for other releases
 
 ### API Specification Update
 The definitions of the API have been moved from Swagger 2.0 to OpenAPI 3.0. The new specification description can be found on [https://wod.belgingur.is/api/v2/openapi.json](https://wod-ci.belgingur.is/api/v2/openapi.json) and replaces the previous `swagger.json` file.
