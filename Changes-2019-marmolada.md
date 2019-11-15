@@ -1,7 +1,9 @@
-This page lists client-visible changes introduced in the [2019-marmolada release](https://github.com/orgs/Belgingur/projects/13). See also [Changes in other releases](https://github.com/Belgingur/WOD-Documentation/wiki/WOD-API-Change-Logs).
+**This page lists client-visible changes introduced in the [2019-marmolada](https://github.com/orgs/Belgingur/projects/13) release on 2019-09-18**
 
-For documentation of the APIs in question, please go to the [WOD Swagger UI](https://wod.belgingur.is/api/v2/ui/) page.
-
+See also:
+- [[Getting started with WOD APIs]]
+- [API Documentation and UI](https://wod.belgingur.is/api/v2/ui/) page.
+- [[WOD API Change Logs]] for other releases
 
 ## New Features
 
