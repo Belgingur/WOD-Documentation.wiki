@@ -1,6 +1,7 @@
 This page lists changes in each WOD release which are of interest to integrators and API users.
 
-- [[Changes 2019-pikes]] (unreleased)
+- [[Changes 2019-quingagssat]] (unreleased)
+- [[Changes 2019-pikes]] (2019-11-25)
 - [[Changes 2019-olympus]] (2019-11-05)
 - [[Changes 2019-newtontoppen]] (2019-10-09)
 - [[Changes 2019-marmolada]] (2019-09-18 )
