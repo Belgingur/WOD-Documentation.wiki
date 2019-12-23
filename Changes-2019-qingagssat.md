@@ -6,6 +6,13 @@ See also:
 - [[WOD API Change Logs]] for other releases
 
 ## New API calls
+#### CSV format for observations
+We now allow for two versions of CSV file for observation API response:
+
+`GET /observation​/data​/{station}​/vars​/{vars}​/dates​/{start_date},{end_date}​/data.csv` returns data with column names as the header,
+
+`GET ​/observation​/data​/{station}​/vars​/{vars}​/dates​/{start_date},{end_date}​/data.ext.csv` returns data with metadata and column names prepended with `#` as the header.
+
 
 ## New WOD Variables
 
