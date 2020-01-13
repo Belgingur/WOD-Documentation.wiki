@@ -24,7 +24,7 @@ They have been updated in the same ways:
 - The providers may have an `aggregator` field which is the `ref` value of the provider which aggregated and distributed this data.
 - The call now takes an `include` list of flags and specifying `observation` will return the latest observation for each station in the list.
 
-**Example:** https://wod-ci.belgingur.is/api/v2/observation/station/bounding_box/bottom_left/63.38,-24.7/top_right/66.58,-13.3/data.json?include=observation
+**Example:** https://wod.belgingur.is/api/v2/observation/station/bounding_box/bottom_left/63.38,-24.7/top_right/66.58,-13.3/data.json?include=observation
 
 ## Station Clean-up and Meta-data
 
