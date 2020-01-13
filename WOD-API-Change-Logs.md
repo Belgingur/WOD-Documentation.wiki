@@ -4,7 +4,7 @@ This page lists changes in each WOD release which are of interest to integrators
 - [[Changes 2019-aruba]] (unreleased)
 
 **2019**
-- [[Changes 2019-quingagssat]] (2020-01-13)
+- [[Changes 2019-qingagssat]] (2020-01-13)
 - [[Changes 2019-pikes]] (2019-11-25)
 - [[Changes 2019-olympus]] (2019-11-05)
 - [[Changes 2019-newtontoppen]] (2019-10-09)
