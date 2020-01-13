@@ -5,12 +5,18 @@ See also:
 - [API Documentation and UI](https://wod.belgingur.is/api/v2/ui/)
 - [[WOD API Change Logs]] for other releases
 
-## Observation Data in CSV format:
+## Updated Observation Data APIs
 
-- `GET /observation/data/{station}/vars/{vars}/dates/{start_date},{end_date}/data.csv` returns observation data in CSV format with minimal meta-data
-- `GET /observation/data/{station}/vars/{vars}/dates/{start_date},{end_date}/data.ext.csv` returns observation data in CSV format with full meta-data
+#### New CSV Responses
+
+- `GET /observation/data/{station}/vars/{vars}/dates/{start_date},{end_date}/data.csv` returns observation data in CSV format with minimal meta-data and only a single-line for column headers.
+- `GET /observation/data/{station}/vars/{vars}/dates/{start_date},{end_date}/data.ext.csv` returns observation data in CSV format with full meta-data.
 
 We will be migrating other CSV APIs to this setup in the future.
+
+#### New Provider Information
+
+`GET /observation/data/{station}/vars/{vars}/dates/{start_date},{end_date}/data.{ext}` now returns data provider meta-data in a top-level structure (except in the minimal CSV version).
 
 ## Updated Station Listing APIs
 
