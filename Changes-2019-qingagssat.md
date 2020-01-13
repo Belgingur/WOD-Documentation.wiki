@@ -1,4 +1,4 @@
-**This page lists client-visible changes introduced in the [2020-quingagssat](https://github.com/orgs/Belgingur/projects/17) release on 2020-01-13**
+**This page lists client-visible changes introduced in the [2019-qingagssat](https://github.com/orgs/Belgingur/projects/17) release on 2020-01-13**
 
 See also:
 - [[Getting started with WOD APIs]]
