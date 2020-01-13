@@ -1,7 +1,7 @@
 This page lists changes in each WOD release which are of interest to integrators and API users.
 
 **2020**
-- [[Changes 2019-aruba (unreleased)
+- [[Changes 2019-aruba]] (unreleased)
 
 **2019**
 - [[Changes 2019-quingagssat]] (2020-01-13)
