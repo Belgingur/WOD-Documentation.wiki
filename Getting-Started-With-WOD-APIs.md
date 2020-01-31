@@ -69,15 +69,17 @@ Credentials are in the form of a `cient_id` and a `client_key`, either using HTT
 Assuming that the environment variables `client_id` and `client_key` have been set, then both of these curl commands will call the simple `ping` API:
 
 ```
-$ curl -H "WOD-Auth: $client_id:$client_key" https://wod.belgingur.is/api/v2/ping
+$ curl -H "WOD-Auth: $client_id:$client_key" https://wod.belgingur.is/api/v2/test/ping
 {"pong": "bouncy"}
 ```
 ```
-$ curl --user "$client_id:$client_key" https://wod.belgingur.is/api/v2/ping
+$ curl --user "$client_id:$client_key" https://wod.belgingur.is/api/v2/test/ping
 {"pong": "bouncy"}
 ```
 
 In later examples we will omit the authentication as it is entirely repetitive.
+
+The [`auth_info` API](https://wod.belgingur.is/api/v2/ui/#/testing/get_test_auth_info) shows the access settings for the current client. The API UI page documents the response.
 
 
 ### Tracing and Debugging
