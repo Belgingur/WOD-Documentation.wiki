@@ -3,7 +3,7 @@ This page lists changes in each WOD release which are of interest to integrators
 **2020**
 - [[Changes 2020-capri]] (unreleased)
 - [[Changes 2020-beaver]] (unreleased)
-- [[Changes 2020-aruba]] (2020-03-02)
+- [[Changes 2020-aruba]] (2020-02-03)
 
 **2019**
 - [[Changes 2019-qingagssat]] (2020-01-13)
