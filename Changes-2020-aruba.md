@@ -9,7 +9,7 @@ See also:
 
 #### Partial Forecasts
 
-Point forecast APIs which return upstream forecast data (that is republish the GFS, CFS or similar forecasts) will now return data from partially downloaded forecasts with fallback data from the latest complete upstream forecast. This is exactly the same behaviour as for WOD forecast APIs.
+Point forecast APIs which return upstream forecast data (that is republish the GFS, CFS or similar forecasts) will now return data from forecasts even as they are running, with fallback data from the latest complete upstream forecast. This is exactly the same behaviour as for WOD forecast APIs.
 
 #### More Extensive Meta-Data
 
