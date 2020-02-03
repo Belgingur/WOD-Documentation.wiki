@@ -28,4 +28,4 @@ The meteogram plots APIs which take data from upstream forecasts have been updat
 
 ## Removals 
 
-The response fields [deprecated in the multi-point forecast API in November](https://github.com/Belgingur/WOD-Documentation/wiki/Changes-2019-olympus#deprecated-multipoint-forecast-response-fields) have now been removed as previously notified.
+The multi-point forecast API response fields wihch were [deprecated in `2019-olympus`](https://github.com/Belgingur/WOD-Documentation/wiki/Changes-2019-olympus#deprecated-multipoint-forecast-response-fields) have now been removed.
