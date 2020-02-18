@@ -11,15 +11,16 @@ See also:
 
 `POST /observation/data.{fmt}` returns observations for multiple station references and variables defined in the request payload. It can replace multiple calls to the `/observation/data/{station}/vars/{vars}/dates/{start_date},{end_date}/data.{fmt}` `GET` API. Available response formats are: json, csv, ext.csv (comma-separated with headers). Request payload example and the response schema are available on the API UI page.
 
+#### Multi-Point Forecast API for Upstream Forecasts:
 
-## Renamed WOD Variables
+`POST /data/point/upstream/{upstream}/multipoint.{fmt}` is a new API equivalent to the existing multi-point forecast API but returns data from upstream forecasts such as `global-gfs` or `global-gfs-1`
 
+## New Upstream Forecast Data
 
+#### New Upstream Forecast
 
-## Removed Features
+There is a new `global-gfs-1` upstream forecast available which is a 5 day global GFS forecast with hourly data. This is different from the existing `global-gfs` forecast which is a 16 day forecast with 3-hourly data.
 
+#### New Variable
 
-## Removed API calls
-
-
-## Deprecated API calls
+The GFs upstream forecasts such as `global-gfs` and `global-gfs-1` now include the `air_pressure_at_sea_level` variable so the full `@meteogram` variable list is available.
