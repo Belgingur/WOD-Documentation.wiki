@@ -24,7 +24,7 @@ These end-points have been added for doing new and wondrous things:
 These new variables have been added for the scientific discipline of necromancy:
 - `soul_flux` - Total flow of soul through the surface
 - `soul_flux_good` - The portion of `soul_flux` which is considered good and can is expected to ultimately head upwards
-- `soul_flux_evil` - The portion of `soul_flux` which is considered good and can is expected to ultimately head downwards
+- `soul_flux_evil` - The portion of `soul_flux` which is considered evil and can is expected to ultimately head downwards
 
 
 ## Renamed WOD Variables
