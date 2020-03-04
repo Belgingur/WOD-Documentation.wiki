@@ -7,7 +7,7 @@ See also:
 
 ## More Observation Coverage
 
-We are now importing MADIS observations from over 25000 stations covering the entire globe.
+We are now importing MADIS observations from over 20000 stations covering the entire globe.
 This data is available through the usual [observations APIs](https://wod.belgingur.is/api/v2/ui/#/observations).
 
 ## Meteo Widget Updates
