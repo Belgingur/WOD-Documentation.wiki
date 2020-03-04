@@ -19,3 +19,9 @@ We can now show upstream forecasts such as GFS in the [Meteo Widget](https://wod
 #### Bug Fixes
 
 Icons for "fair skies" were erroneously  shown as "clear skies".
+
+## Removed API calls
+
+Job and schedule versions of the Bounding Box API have been removed.
+- `GET ​/data​/meta​/bounding_box​/job​/{job}​/{domain_n}`
+- `GET /data/meta/bounding_box/schedule/{schedule}/{domain_n}`
