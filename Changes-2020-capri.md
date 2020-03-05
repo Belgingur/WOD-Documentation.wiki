@@ -20,6 +20,19 @@ We can now show upstream forecasts such as GFS in the [Meteo Widget](https://wod
 
 Icons for "fair skies" were erroneously  shown as "clear skies".
 
+## New WOD Variables
+
+We have added these WOD variables:
+- `lwe_runoff_rate` `[kg/m²/hr]` Water runoff rate
+- `lwe_runoff_sum` `[kg/m²]` Accumulated water runoff
+- `lwe_runoff_surface_rate` `[kg/m²/hr]` Water surface runoff rate
+- `lwe_runoff_surface_sum` `[kg/m²]` Accumulated surface water runoff
+- `lwe_runoff_underground_rate` `[kg/m²/hr]` Water underground rate
+- `lwe_runoff_underground_sum` `[kg/m²]` Accumulated underground water runoff
+- `surface_temperature` `[°C]` Surface Temperature
+
+The runoff variables are only available in WOD forecasts for the time being while `surface_temperature` is also available in GFS and CFS forecasts.
+
 ## Removed API calls
 
 Job and schedule versions of the Bounding Box API have been removed.
