@@ -1,10 +1,12 @@
 This page lists changes in each WOD release which are of interest to integrators and API users.
 
 **2020**
+- [[Changes 2020-hateruma]] (unreleased)
+- [[Changes 2020-gomera]] (unreleased)
 - [[Changes 2020-fugloy]] (unreleased)
 - [[Changes 2020-easter]] (unreleased)
-- [[Changes 2020-dragonera]] (unreleased)
-- [[Changes 2020-capri]] (est:2020-03-02)
+- [[Changes 2020-dragonera]] (2020-03-30)
+- [[Changes 2020-capri]] (2020-03-06)
 - [[Changes 2020-beaver]] (2020-02-17)
 - [[Changes 2020-aruba]] (2020-02-03)
 
