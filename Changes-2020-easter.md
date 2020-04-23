@@ -5,36 +5,16 @@ See also:
 - [API Documentation and UI](https://wod.belgingur.is/api/v2/ui/)
 - [[WOD API Change Logs]] for other releases
 
-## New API calls
+## Ensemble plot API 
 
-#### Amazing API:
+A new option has been added to the plot API, allowing to plot available ensemble variables (air temperature, wind and precipitation for the weather plots, wave properties - same as on the spread wavegram - on the wave plots). 
+The new option can be used in the following calls:
 
-`GET /foo/bar` now does amazing new things
+- `GET ​/plot​/point​/upstream​/{upstream}​/latlon​/{lat},{lon}​/ensemble.{img_fmt}`
+- `GET /plot/point/{forecast_type}/{forecast}/{domain}/latlon/{lat},{lon}/ensemble.{img_fmt}`
 
-#### Wondrous APIs:
+and their `duration` versions. Note that for the WOD forecasts there will be no spread and mean data.
+## Removed API fields
 
-These end-points have been added for doing new and wondrous things:
-- `GET /hobbiton/bilbo`
-- `GET /hobbiton/frodo`
+`first_stale_time` array in the multipoint forecast API is now removed. `metadata[i].first_stale_time` must be used instead.
 
-## New WOD Variables
-
-#### Necromancy
-
-These new variables have been added for the scientific discipline of necromancy:
-- `soul_flux` - Total flow of soul through the surface
-- `soul_flux_good` - The portion of `soul_flux` which is considered good and can is expected to ultimately head upwards
-- `soul_flux_evil` - The portion of `soul_flux` which is considered evil and can is expected to ultimately head downwards
-
-
-## Renamed WOD Variables
-
-
-
-## Removed Features
-
-
-## Removed API calls
-
-
-## Deprecated API calls
