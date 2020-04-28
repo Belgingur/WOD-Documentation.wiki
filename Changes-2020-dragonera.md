@@ -15,7 +15,7 @@ This data is [available as `global-gefs`](https://wod.belgingur.is/api/v2/data/p
 
 ## New field in the multi-point forecast response
 
-Multi-point forecast API now has `metadata` field being an array indexed by `metadata_index`. Each element of the array has `expected_end` field describing on what timestamp this particular forecast is expected to finish. Each element of the array can also have `first_stale_time` field which tells the first time from an old forecast when the new forecast is running and data is replaced by the more recently produced. `metadata[i].first_stale_time` replaces `first_stale_time[i]`. The `first_stale_time` array is now deprecated and is scheduled to be removed on April 27, 2020.
+Multi-point forecast API now has `metadata` field being an array indexed by `metadata_index`. Each element of the array has `expected_end` field describing on what timestamp this particular forecast is expected to finish. Each element of the array can also have `first_stale_time` field which tells the first time from an old forecast when the new forecast is running and data is replaced by the more recently produced. `metadata[i].first_stale_time` replaces `first_stale_time[i]`. The `first_stale_time` array is now deprecated and is scheduled to be removed on 2020-04-27.
 
 ## Deprecated API fields
 
