@@ -37,9 +37,17 @@ This new plot shows a pink vertical line if the forecast is being updated just a
 
 #### Precipitation Period
 
-A new variable `precipitation_period` is available in the observation APIs. It indicates how long the corresponding `lwe_precipitation_rate` variable applies to, in minutes. So it `lwe_precipitation_rate=3.333mm/hr` and `precipitation_period=180m` this menas that 10mm of precipitation were collected over 3 hours for an average rate of 3.333mm/hr.
+A new variable `precipitation_period` is available in the observation APIs. It indicates how long the corresponding `lwe_precipitation_rate` variable applies to, in minutes. So it `lwe_precipitation_rate=3.333mm/hr` and `precipitation_period=180m` this means that 10mm of precipitation were collected over 3 hours for an average rate of 3.333mm/hr.
 
 Currently all available precipitation observations have a collection period of 60 minutes but this will change as more data becomes available.
+
+## Airports in the Station API
+
+An option to return only stations located on airports has been added to the Station API. It is executed by adding `only=airport` query parameter at the end of these two endpoints:
+- `GET ​/observation​/station​/bounding_box​/bottom_left​/{bl_lat},{bl_lon}​/top_right​/{tr_lat},{tr_lon}​/data.json`
+- `GET /observation/station/domain/center/{lat},{lon}/sn/{extent_sn}/we/{extent_we}/proj/{proj}/data.json`
+
+All airport stations now have two additional properties: `ref_icao` and `ref_iata` with the ICAO and IATA codes of the airport. This property will be returned where available for version of the Station API request.
 
 ## Deprecated Plot
 
