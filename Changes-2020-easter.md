@@ -7,7 +7,7 @@ See also:
 
 ## Rapid Refresh Upstream Forecast
 
-Support for [NOAA's Rapid Refresh (RAP) Forecast](https://rapidrefresh.noaa.gov/) has been added. It is a high-resolution forecast covering North America and Central America and stretching into northern Europe and northern South America.
+Support for [NOAA's Rapid Refresh (RAP) Forecast](https://rapidrefresh.noaa.gov/) has been added. It is a high-resolution forecast covering North America and Central America and stretching into northern Europe and northern South America. Its most appealing feature is that it is updated every hour with new observations incorporated.
 
 It is supported by all the appropriate APIs and is available as the `rap` upstream forecast on Belgingur's production servers. 
 
@@ -37,7 +37,7 @@ This new plot shows a pink vertical line if the forecast is being updated just a
 
 #### Precipitation Period
 
-A new variable `precipitation_period` is available in the observation APIs. It indicates how long the corresponding `lwe_precipitation_rate` variable applies to, in minutes. So it `lwe_precipitation_rate=3.333mm/hr` and `precipitation_period=180m` this means that 10mm of precipitation were collected over 3 hours for an average rate of 3.333mm/hr.
+A new variable `precipitation_period` is available in the observation APIs. It indicates how long a period the corresponding `lwe_precipitation_rate` variable applies to, in minutes. So if `lwe_precipitation_rate=3.333mm/hr` and `precipitation_period=180m` this means that 10mm of precipitation were collected over 3 hours for an average rate of 3.333mm/hr.
 
 Currently all available precipitation observations have a collection period of 60 minutes but this will change as more data becomes available.
 
