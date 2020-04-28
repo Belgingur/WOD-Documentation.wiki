@@ -1,6 +1,6 @@
 This page lists changes in each WOD release which are of interest to integrators and API users.
 
-**2020**
+**2020** - Island Theme
 - [[Changes 2020-hateruma]] (unreleased)
 - [[Changes 2020-gomera]] (unreleased)
 - [[Changes 2020-fugloy]] (unreleased)
@@ -10,7 +10,7 @@ This page lists changes in each WOD release which are of interest to integrators
 - [[Changes 2020-beaver]] (2020-02-17)
 - [[Changes 2020-aruba]] (2020-02-03)
 
-**2019**
+**2019** - Mountain Theme
 - [[Changes 2019-qingagssat]] (2020-01-13)
 - [[Changes 2019-pikes]] (2019-11-25)
 - [[Changes 2019-olympus]] (2019-11-05)
