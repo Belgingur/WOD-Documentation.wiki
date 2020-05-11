@@ -37,7 +37,7 @@ Currently the supported languages as `en` for English, `is` for Icelandic, `pt` 
 Examples:
 - [Default Language](https://wod.belgingur.is/api/v2/plot/point/upstream/rap/latlon/64.135,-21.877/meteogram.svg) uses whatever your browser is set to
 - [`lang=is`](https://wod.belgingur.is/api/v2/plot/point/upstream/rap/latlon/64.135,-21.877/meteogram.svg?lang=is) shows Icelandic
-- [`lang=pl`](https://wod.belgingur.is/api/v2/plot/point/upstream/rap/latlon/64.135,-21.877/meteogram.svg?lang=pl) shows Portuguese
+- [`lang=pt`](https://wod.belgingur.is/api/v2/plot/point/upstream/rap/latlon/64.135,-21.877/meteogram.svg?lang=pl) shows Portuguese
 
 ## Widget Map Improvements
 
