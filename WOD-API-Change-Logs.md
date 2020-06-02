@@ -3,7 +3,7 @@ This page lists changes in each WOD release which are of interest to integrators
 **2020** - Island Theme
 - [[Changes 2020-iceland]] (unreleased)
 - [[Changes 2020-hateruma]] (unreleased)
-- [[Changes 2020-gomera]] (unreleased)
+- [[Changes 2020-gomera]] (2020-06-02)
 - [[Changes 2020-fugloy]] (2020-05-11)
 - [[Changes 2020-easter]] (2020-04-28)
 - [[Changes 2020-dragonera]] (2020-03-30)
