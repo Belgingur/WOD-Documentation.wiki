@@ -14,3 +14,5 @@ It is now possible to add `expires` in the request body of this API `POST
 ​/meta​/job​/{job}​/schedule`. This can be used to create short-lasting schedules, e.g. oriented at specific events.
 
 ## Renamed WOD Variables
+
+The `water_mixing_ratio` variable has been renamed to the more accurate `water_vapor_mixing_ratio` and the same for the `_at_2m_agl` version.
