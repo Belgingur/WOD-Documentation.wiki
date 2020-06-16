@@ -21,9 +21,9 @@ Vertical interpolation is now available in the optimised data from native WOD fo
 There is a new `wind_power_density` variable available wherever we have `wind_speed` and `air_density` information which includes all WOD native forecasts as well as the DWD COSMO-DE (`dwd-cosmo-d2`), and NCAR Rapid Refresh (`rap`) upstream forecasts.
 
 **Examples:**
-- TODO `dwd-cosmo-d2` Wind-power variables 
-- [`island-8-2` Hellissandur Radio Mast](https://wod-ci.belgingur.is/api/v2/data/point/schedule/island-9-3/latlon/64.907,-23.923/vars/wind_speed_at_10m_agl,wind_speed_at_200m_agl,air_temperature_at_2m_agl,air_temperature_at_200m_agl,air_apparent_temperature_at_200m_agl.json)
-- [`rap` Hellissandur Radio Mast](https://wod-ci.belgingur.is/api/v2/data/point/upstream/rap/latlon/64.907,-23.923/vars/wind_speed_at_10m_agl,wind_speed_at_200m_agl,air_temperature_at_2m_agl,air_temperature_at_200m_agl,air_apparent_temperature_at_200m_agl.json)
+- [`cosmo` London Array Offshore Wind Farm](https://wod.belgingur.is/api/v2/data/point/upstream/cosmo/latlon/51.633,1.483/vars/wind_speed_at_87m_agl,wind_power_density_at_87m_agl,air_temperature_at_87m_agl.json)
+- [`island-8-2` Hellissandur Radio Mast](https://wod.belgingur.is/api/v2/data/point/schedule/island-8-2/latlon/64.907,-23.923/vars/wind_speed_at_10m_agl,wind_speed_at_412m_agl,air_temperature_at_2m_agl,air_temperature_at_412m_agl,air_apparent_temperature_at_412m_agl.json)
+- [`rap` Hellissandur Radio Mast](https://wod.belgingur.is/api/v2/data/point/upstream/rap/latlon/64.907,-23.923/vars/wind_speed_at_10m_agl,wind_speed_at_412m_agl,air_temperature_at_2m_agl,air_temperature_at_412m_agl,air_apparent_temperature_at_412m_agl.json)
 
 ### NOAA/NCAR Climate Forecast System (CFS) Variables
 
