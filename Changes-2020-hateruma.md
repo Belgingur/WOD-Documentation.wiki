@@ -9,12 +9,12 @@ See also:
 
 ### Vertical Interpolation
 
-Vertical interpolation is now available in the optimised data files from native WOD forecasts as well as the DWD COSMO-D2 (`dwd-cosmo-d2`), and NCAR Rapid Refresh (`rap`) upstream forecasts. This menas that while we generally have access to variables and their traditional heights such as `wind_speed_at_10m_agl` and some times at specific pre-selected heights like `wind_speed_at_80m_agl` we now have access to variables at arbitrary other heights as long as they are above the lowest model level and below the highest level that's stored for this particular forecast, which varies, but is expected to go to at least 300m for wind-power users.
+Vertical interpolation is now available in the optimised data from native WOD forecasts as well as the DWD COSMO-D2 (`dwd-cosmo-d2`), and NCAR Rapid Refresh (`rap`) upstream forecasts. This menas that while we generally have access to variables at their traditional heights such as `wind_speed_at_10m_agl` and some times at specific pre-selected heights like `wind_speed_at_80m_agl` we now have access to variables at arbitrary other heights as long as they are above the lowest model level and below the highest level that's stored for this particular forecast, which varies, but is expected to go to at least 300m for wind-power users.
 
 **Examples:**
 - `wind_speed_at_123m_agl`
 - `air_temperature_at_250m_asl`
-- `air_temperature_at_950hPa`
+- `relative_humidity_at_950hPa`
 
 ### Wind-power
 
@@ -22,8 +22,8 @@ There is a new `wind_power_density` variable available wherever we have `wind_sp
 
 **Examples:**
 - TODO `dwd-cosmo-d2` Wind-power variables 
-- TODO `WOD island-8-2` radio tower variables
-- TODO `rap` radio tower variables
+- [`island-8-2` Hellissandur Radio Mast](https://wod-ci.belgingur.is/api/v2/data/point/schedule/island-9-3/latlon/64.907,-23.923/vars/wind_speed_at_10m_agl,wind_speed_at_200m_agl,air_temperature_at_2m_agl,air_temperature_at_200m_agl,air_apparent_temperature_at_200m_agl.json)
+- [`rap` Hellissandur Radio Mast](https://wod-ci.belgingur.is/api/v2/data/point/upstream/rap/latlon/64.907,-23.923/vars/wind_speed_at_10m_agl,wind_speed_at_200m_agl,air_temperature_at_2m_agl,air_temperature_at_200m_agl,air_apparent_temperature_at_200m_agl.json)
 
 ### NOAA/NCAR Climate Forecast System (CFS) Variables
 
@@ -36,6 +36,10 @@ We have added the following variables to the CFS forecast, available on the host
 - `cloud_area_fraction_middle`
 - `cloud_area_fraction_high`
 
-**Example:** TODO
+This completed the traditional surface-level variables for CFS.
 
 Note that CFS does not have enough vertical resolution to make vertical interpolation useful.
+
+**Examples:**
+- [Meteogram Plot: Rome 30d](https://wod.belgingur.is/api/v2/plot/point/upstream/global-cfs/latlon/41.896,12.482/duration/30/days/meteogram.svg?include=now,model,analysis)
+- [Meteogram Data: Rome 6 months](https://wod.belgingur.is/api/v2/data/point/upstream/global-cfs/latlon/41.896,12.482/vars/@meteogram.csv)
