@@ -22,7 +22,7 @@ There is a new `wind_power_density` variable available wherever we have `wind_sp
 
 **Examples:**
 - [`cosmo` London Array Offshore Wind Farm](https://wod.belgingur.is/api/v2/data/point/upstream/cosmo/latlon/51.633,1.483/vars/wind_speed_at_87m_agl,wind_power_density_at_87m_agl,air_temperature_at_87m_agl.json)
-- [`island-8-2` Hellissandur Radio Mast](https://wod.belgingur.is/api/v2/data/point/schedule/island-8-2/latlon/64.907,-23.923/vars/wind_speed_at_10m_agl,wind_speed_at_412m_agl,air_temperature_at_2m_agl,air_temperature_at_412m_agl,air_apparent_temperature_at_412m_agl.json)
+- [`island-8-2` Hellissandur Radio Mast](https://wod.belgingur.is/api/v2/data/point/schedule/island-8-2/all/latlon/64.907,-23.923/vars/wind_speed_at_10m_agl,wind_speed_at_412m_agl,air_temperature_at_2m_agl,air_temperature_at_412m_agl,air_apparent_temperature_at_412m_agl.json)
 - [`rap` Hellissandur Radio Mast](https://wod.belgingur.is/api/v2/data/point/upstream/rap/latlon/64.907,-23.923/vars/wind_speed_at_10m_agl,wind_speed_at_412m_agl,air_temperature_at_2m_agl,air_temperature_at_412m_agl,air_apparent_temperature_at_412m_agl.json)
 
 ### NOAA/NCAR Climate Forecast System (CFS) Variables
