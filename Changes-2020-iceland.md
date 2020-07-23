@@ -5,36 +5,12 @@ See also:
 - [API Documentation and UI](https://wod.belgingur.is/api/v2/ui/)
 - [[WOD API Change Logs]] for other releases
 
-## New API calls
+## Preliminary New Weather Charts
 
-#### Amazing API:
+We are re-implementing the weather charts to be fast enough to be run on-demand which will reduce the load on our servers and allow us to make more different charts available for more different areas without having to pre-generate all of them.
 
-`GET /foo/bar` now does amazing new things
+Examples of these plots are available for the Iceland forecasts on the [Trellis Demo Page](https://wod.belgingur.is/widgets/trellis-1/demo/).
 
-#### Wondrous APIs:
+## Preliminary `data/grid` API:
 
-These end-points have been added for doing new and wondrous things:
-- `GET /hobbiton/bilbo`
-- `GET /hobbiton/frodo`
-
-## New WOD Variables
-
-#### Necromancy
-
-These new variables have been added for the scientific discipline of necromancy:
-- `soul_flux` - Total flow of soul through the surface
-- `soul_flux_good` - The portion of `soul_flux` which is considered good and can is expected to ultimately head upwards
-- `soul_flux_evil` - The portion of `soul_flux` which is considered evil and can is expected to ultimately head downwards
-
-
-## Renamed WOD Variables
-
-
-
-## Removed Features
-
-
-## Removed API calls
-
-
-## Deprecated API calls
+There is a [preliminary `data/grid` API](https://wod-ci.belgingur.is/api/v2/ui/#/data-grid) which supplies the data for the new weather charts. However, it is also intended for integration with 3rd party systems and any feedback on it is welcome.
