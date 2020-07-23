@@ -5,6 +5,10 @@ See also:
 - [API Documentation and UI](https://wod.belgingur.is/api/v2/ui/)
 - [[WOD API Change Logs]] for other releases
 
+## Historical data from the Icelandic Meteorological Office to be available in the Observation API
+
+Starting on August 1st, the Observation API will have available historical data, including synoptic observations dating back to 1979.
+
 ## Preliminary New Weather Charts
 
 We are re-implementing the weather charts to be fast enough to be run on-demand which will reduce the load on our servers and allow us to make more different charts available for more different areas without having to pre-generate all of them.
