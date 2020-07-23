@@ -3,8 +3,8 @@ This page lists changes in each WOD release which are of interest to integrators
 **2020** - Island Theme
 - [[Changes 2020-kodiak]] (unreleased)
 - [[Changes 2020-java]] (unreleased)
-- [[Changes 2020-iceland]] (unreleased)
-- [[Changes 2020-hateruma]] (unreleased)
+- [[Changes 2020-iceland]] (2020-07-23)
+- [[Changes 2020-hateruma]] (2020-06-16)
 - [[Changes 2020-gomera]] (2020-06-02)
 - [[Changes 2020-fugloy]] (2020-05-11)
 - [[Changes 2020-easter]] (2020-04-28)
