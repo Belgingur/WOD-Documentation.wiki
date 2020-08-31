@@ -8,11 +8,14 @@ See also:
 
 ## New Observation APIs
 
-### Closest Station API
-[TBD]
+### Nearest Station API
+
+It is now possible to find stations closest to a point with this API
+ `GET /observation​/station​/nearest​/latlon​/{lat},{lon}​/data.json`. Optional `limit` (defaults to 5) and `radius` (defaults to 50km) query parameters can be used to limit the search. Apart from that, query parameters from other Station APIs can be used. Each returned station has distance and azimuth from the requested point.
 
 ### Observation Import API
-[TBD]
+
+A new API has been added to import observation data into WOD system: `POST ​/observation​/import`. The data is imported as json, and the schema for the format can be found in the [UI](https://wod.belgingur.is/api/v2/ui/#/observations/post_observation_import). Prior to the import, the metadata about the data provider must be provided to Belgingur and a token allowing provider to import the data is received.
 
 
 ## New Soil Moisture Support
