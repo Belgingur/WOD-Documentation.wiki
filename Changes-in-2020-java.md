@@ -34,6 +34,12 @@ The following variables have been added to support the above plots and 3rd party
 The Rapid Refresh Forecast, available as `upstream/rap` in the APIs, now supports the full 50 vertical levels to support aviation and rocketry.
 
 
-## More compact JSON responses
+## Other API Changes:
+
+### `null` for non-finite numbers
+
+The APIs now consistently return `none` in JSON responses for `NaN` as well as plus-minus infinity or masked out values.
+
+### More compact JSON responses
 
 The JSON text returned by APIs is now more compact without white-space or new-lines. It will decode to the same data on the client-side regardless.
