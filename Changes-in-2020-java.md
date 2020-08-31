@@ -9,8 +9,10 @@ See also:
 ## New Observation APIs
 
 ### Closest Station API
+[TBD]
 
 ### Observation Import API
+[TBD]
 
 
 ## New Soil Moisture Support
@@ -27,10 +29,10 @@ The following variables have been added to support the above plots and 3rd party
 - `soil_moisture_saturation_point` [m³/m³]
 
 
-
 ## 50 vertical levels in Rapid Refresh Forecast
 
 The Rapid Refresh Forecast, available as `upstream/rap` in the APIs, now supports the full 50 vertical levels to support aviation and rocketry.
+
 
 ## More compact JSON responses
 
