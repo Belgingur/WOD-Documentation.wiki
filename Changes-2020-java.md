@@ -10,7 +10,7 @@ See also:
 
 ### Nearest Station API
 
-It is now possible to find stations closest to a point with this API
+It is now possible to find stations closest to a point with [this](https://wod.belgingur.is/api/v2/ui/#/observations/get_observation_station_nearest_latlon__lat___lon__data_json) API
  `GET /observation​/station​/nearest​/latlon​/{lat},{lon}​/data.json`. Optional `limit` (defaults to 5) and `radius` (defaults to 50km) query parameters can be used to limit the search. Apart from that, query parameters from other Station APIs can be used. Each returned station has distance and azimuth from the requested point.
 
 ### Observation Import API
