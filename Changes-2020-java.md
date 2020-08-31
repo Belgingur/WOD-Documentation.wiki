@@ -23,9 +23,10 @@ A new API has been added to import observation data into WOD system: `POST ​/o
 ### Soil Moisture Plot
 
 There is a new plot type available which shows the (relative) soil moisture at surface-level. It can bee seen on the [Trellis Demo](https://wod.belgingur.is/widgets/trellis-1/demo/) page, at least in these forecasts:
+- "South America / S-America"
 - "South America / Brazil-a"
-- "Regional Climate / South America"
 - "South America / SE-Brazil"
+
 
 ### Variables
 
