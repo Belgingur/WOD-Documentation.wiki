@@ -18,3 +18,13 @@ See also:
 ### Integrated real-time observations from Veðurstofa Íslands
 
 We are now providing the near-real-time observations for Icelandic stations owned by VÍ, which can be requested via the Observation API
+
+## Upstream Forecast Changes
+
+### NOAA's Global Ensemble Forecast System update
+
+Tracking changes in the upstream systems the `upstream/global-gefs` forecast is now available at 0.25° resolution instead of the previous 0.5° and is based on a 30 member ensemble instead of the previous 20. However, the forecast now only goes out to 10 days instead of the previous 16 days.
+
+### NOAA's Global Wave Ensemble Forecast disabled
+
+We have not yet updated our systems to track upstream changed in the GWES forecast so `upstream/global-gwes` is currently unavailable. It will be restored in a matter of days.
