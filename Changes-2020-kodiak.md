@@ -8,7 +8,7 @@ See also:
 
 ## Improved Observation API
 
-### Changes to Observation Import API
+### Changes to [Observation Import API](https://wod.belgingur.is/api/v2/ui/#/observations/post_observation_import)
 * `provider_ref`/ `aggregator_ref` at the top level replaces the `provider: {ref: }` structure
 * It is now possible to provide `aggregator_ref` instead of `provider_ref`. Aggregator is a provider that collects data from other providers and redistributes this data. If, for a particular station being imported, it was impossible to implicitly find the provider (e.g. via stations added to Belgingur system prior to import), `provider_ref` can be added to each station.
 * The response to the POST import request will now contain a list of warnings that made the data import problematic, if any.
