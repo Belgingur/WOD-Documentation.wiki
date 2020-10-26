@@ -5,6 +5,12 @@ See also:
 - [API Documentation and UI](https://wod.belgingur.is/api/v2/ui/)
 - [[WOD API Change Logs]] for other releases
 
+## Soil Moisture at Depth
+
+We have added the `soil_moisture_at_depth` variable, which mirrors the `soil_moisture_at_surface` variable but returns the value at the lowest soil level of the model which is generally about 1.5m but can vary.
+
+There is also a new plot with the corresponding name.
+
 ## Re-Implementing Plotting of Weather Charts
 
 Much work has gone into porting legacy plots to our new Atelier plotting framework. This makes the plotting enormously faster so we can plot on-demand rather than ahead-of-time which again means that we can make available many more plots without having to commit computing resources to them.
