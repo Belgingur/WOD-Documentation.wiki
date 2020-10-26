@@ -5,6 +5,13 @@ See also:
 - [API Documentation and UI](https://wod.belgingur.is/api/v2/ui/)
 - [[WOD API Change Logs]] for other releases
 
-## New plots
+## Re-Implementing Plotting of Weather Charts
 
+Much work has gone into porting legacy plots to our new Atelier plotting framework. This makes the plotting enormously faster so we can plot on-demand rather than ahead-of-time which again means that we can make available many more plots without having to commit computing resources to them.
+
+This code has been deployed to the production servers, but **not configured for use** by any of the production forecasts. However, the progress can be seen in the [Demo Configuration](https://wod.belgingur.is/widgets/trellis-1/demo/).
+
+## Improved Forecast Name Translation
+
+Also the implementation of translation forecast names has been updated to support different weather charts at different heights without needing each combination to be explicitly listed for each language in the source code. Any feedback on the new translations is welcomed, **especially the French translation** which we don't currently have in-house competence in. But neither do we have production deployments in French.
 
