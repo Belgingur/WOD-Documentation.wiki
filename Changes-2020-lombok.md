@@ -21,3 +21,8 @@ This code has been deployed to the production servers, but **not configured for 
 
 Also the implementation of translation forecast names has been updated to support different weather charts at different heights without needing each combination to be explicitly listed for each language in the source code. Any feedback on the new translations is welcomed, **especially the French translation** which we don't currently have in-house competence in. But neither do we have production deployments in French.
 
+## Improvements of the Historical Data of Veðurstofa Íslands
+### New Variables
+`cloud_area_fraction` and `visibility_in_air` in synoptic data and `wind_speed_max` in synoptic and automatic data are now supported and will be available in the API by the end of the week.
+### Corrected `lwe_precipitation_rate` in Historical Synoptic Data
+The data for `lwe_precipitation_rate` was previously erroneously saved as `lwe_precipitation_sum`, which is now corrected and the new version of the data will be available in the API by the end of the week.
