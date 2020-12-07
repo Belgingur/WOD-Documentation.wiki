@@ -19,9 +19,9 @@ We continue to improve the new plotting service and we will be slowly replacing 
 - Scales have become more flexible, so the "Precipitation & Cloud Cover" scale can show parallel scales for rain and clouds.
 
 
-## Better Ingestion of Observations from Verðustofa Íslands
+## Better Ingestion of Observations from Veðurstofa Íslands
 
-Near-real time data from Verðustofa Íslands is now available for all the stations managed by the provider. This includes for example heat flux stations as well as manual stations.
+Near-real time data from Veðurstofa Íslands is now available for all the stations managed by the provider. This includes for example heat flux stations as well as manual stations.
 
 ## Updated Rapid Refresh Upstream Forecast
 
