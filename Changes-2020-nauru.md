@@ -21,7 +21,7 @@ We continue to improve the new plotting service and we will be slowly replacing 
 
 ## Better Ingestion of Observations from Verðustofa Íslands
 
-**TO BE DONE**
+Near-real time data from Verðustofa Íslands is now available for all the stations managed by the provider. This includes for example heat flux stations as well as manual stations.
 
 ## Updated Rapid Refresh Upstream Forecast
 
