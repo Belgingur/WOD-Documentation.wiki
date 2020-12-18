@@ -4,7 +4,7 @@ This page lists changes in each WOD release which are of interest to integrators
 - [[Changes 2021-albigna]] (expected 2021-01-??)
 
 **2020** - Island Theme
-- [[Changes 2020-okinawa]] (expected 2020-12-17)
+- [[Changes 2020-okinawa]] (2020-12-18)
 - [[Changes 2020-nauru]] (2020-12-07)
 - [[Changes 2020-mathraki]] (2020-11-11)
 - [[Changes 2020-lombok]] (2020-10-26)
