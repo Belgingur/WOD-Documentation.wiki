@@ -42,8 +42,3 @@ The proportions in the overlay grids have been improved where the forecast grid 
 #### Place-holder images
 
 Previously the Trellis Widget would freeze on the last working plot if an incorrect plot was requested or the forecast didn't exist. This should rarely happen, but now a place-holder image will be shown in these cases rather than a misleading image.
-
-## Observation Quality Control
-
-**TBD**
-
