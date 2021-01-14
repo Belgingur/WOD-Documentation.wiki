@@ -37,11 +37,11 @@ Various other improvements have been made to plotting in both upstream forecasts
 
 #### Overlay-grid proportions
 
-The proportions in the overlay grids have been improved where the forecast grid is not evenly proportioned in the display projection.
+The proportions in the overlay grids have been improved where the forecast grid is not evenly proportioned in the display projection. This especially affects forecasts at high latitudes and the new upstream forecasts on their lat/lon grids.
 
 #### Place-holder images
 
-Previously the Trellis Widget would freeze on the last working plot if an incorrect plot was requested or the forecast didn't exist. This _should_ not happen but now a place-holder image will be shown in these cases rather than a _misleading_ image being shown.
+Previously the Trellis Widget would freeze on the last working plot if an incorrect plot was requested or the forecast didn't exist. This should rarely happen, but now a place-holder image will be shown in these cases rather than a misleading image.
 
 ## Observation Quality Control
 
