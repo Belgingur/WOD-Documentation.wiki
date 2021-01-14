@@ -7,4 +7,4 @@ See also:
 
 ## Section
 
-## Sub-section
+### Sub-section
