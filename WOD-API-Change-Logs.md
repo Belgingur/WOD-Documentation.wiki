@@ -3,7 +3,7 @@ This page lists changes in each WOD release which are of interest to integrators
 **2021** - Glacier / Ice-Cap Theme
 - [[Changes 2021-dranga]] (2021-??-??)
 - [[Changes 2021-cayambe]] (2021-??-??)
-- [[Changes 2021-balletto]] (2021-??-??)
+- [[Changes 2021-balletto]] (2021-01-28)
 - [[Changes 2021-albigna]] (2021-01-14)
 
 **2020** - Island Theme
