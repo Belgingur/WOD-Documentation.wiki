@@ -1,4 +1,4 @@
-**This page lists client-visible changes introduced in the [2020-cayambe](https://github.com/Belgingur/WOD/issues?utf8=%E2%9C%93&q=project%3ABelgingur%2F36) release on 2021-XX-XX**
+**This page lists client-visible changes introduced in the [2020-cayambe](https://github.com/Belgingur/WOD/issues?utf8=%E2%9C%93&q=project%3ABelgingur%2F36) release on 2021-01-28**
 
 See also:
 - [[Getting started with WOD APIs]]
