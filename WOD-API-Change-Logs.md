@@ -1,7 +1,7 @@
 This page lists changes in each WOD release which are of interest to integrators and API users.
 
 **2021** - Glacier / Ice-Cap Theme
-- [[Changes 2021-hintertux (2021-??-??)
+- [[Changes 2021-hintertux]] (2021-??-??)
 - [[Changes 2021-G]] (2021-??-??)
 - [[Changes 2021-fimbul]] (2021-??-??)
 - [[Changes 2021-eyjafjallajokull]] (2021-??-??)
