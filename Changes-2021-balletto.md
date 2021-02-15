@@ -11,7 +11,7 @@ There are two new plots for wave data which work with the GWES upstream forecast
 - `wave_height`
 - `wave_period`
 
-Additionally the `wind_at_10m_agl` plot also works for GWES forecasts and together these make the `ocean` plot list.
+Additionally the `wind_at_10m_agl` plot also works for GWES forecasts and together these make the `ocean` plot list. This is all visbile on [belgingur.is](https://belgingur.is)
 
 ## Plot Improvements
 
