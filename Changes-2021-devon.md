@@ -18,4 +18,4 @@ We are now routinely importing observations on air quality as well as weather (o
 
 ## More specific job-listing API 
 
-There is a new [POST API for listing jobs](https://wod-ci.belgingur.is/api/v2/ui/#/meta/post_meta_job_list) which takes into account a number of temporal attributes such as the range of analysis dates, and whether a point or range in time is contained within or overlaps the period of the job. This can avoid having to make large listings and local filtering of the results.
+There is a new [POST API for listing jobs](https://wod.belgingur.is/api/v2/ui/#/meta/post_meta_job_list) which takes into account a number of temporal attributes such as the range of analysis dates, and whether a point or range in time is contained within or overlaps the period of the job. This can avoid having to make large listings and local filtering of the results.
