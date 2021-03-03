@@ -7,7 +7,14 @@ See also:
 
 ## Observations from Umhverfisstofnun
 
-We are now routinely importing observations on air quality as well as weather (of uncertain accuracy) which is available as the `is.ust` provider in the APIs. They can be seen along with other observations available for Iceland in the experimental [Williwaw](https://wod.belgingur.is/scratch/williwaw/) application.
+We are now routinely importing observations on air quality as well as weather (of uncertain accuracy) which is available as the `is.ust` provider in the APIs. They can be seen along with other observations available for Iceland in the experimental [Williwaw](https://wod.belgingur.is/scratch/williwaw/) application. The air quality variables are now also available in the [Observation APIs](https://wod.belgingur.is/api/v2/ui/#/observations) and can be accessed by the following names:
+- mass_concentration_of_pm1_ambient_aerosol_in_air
+- mass_concentration_of_pm2p5_ambient_aerosol_in_air
+- mass_concentration_of_pm10_ambient_aerosol_in_air
+- mass_concentration_of_hydrogen_sulfide_in_air
+- mass_concentration_of_nitrogen_dioxide_in_air
+- mass_concentration_of_sulfur_dioxide_in_air
+- mass_concentration_of_carbon_monoxide_in_air
 
 ## More specific job-listing API 
 
