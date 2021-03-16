@@ -1,4 +1,4 @@
-**This page lists client-visible changes introduced in the [2021-dranga](https://github.com/Belgingur/WOD/issues?utf8=%E2%9C%93&q=project%3ABelgingur%2F37) release on 2021-03-03**
+**This page lists client-visible changes introduced in the [2021-devon](https://github.com/Belgingur/WOD/issues?utf8=%E2%9C%93&q=project%3ABelgingur%2F37) release on 2021-03-03**
 
 See also:
 - [[Getting started with WOD APIs]]
