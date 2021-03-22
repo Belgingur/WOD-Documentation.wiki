@@ -4,7 +4,7 @@ This page lists changes in each WOD release which are of interest to integrators
 - [[Changes 2021-hintertux]] (2021-??-??)
 - [[Changes 2021-G]] (2021-??-??)
 - [[Changes 2021-fimbul]] (2021-??-??)
-- [[Changes 2021-eyjafjallajokull]] (2021-??-??)
+- [[Changes 2021-eyjafjallajokull]] (2021-03-22)
 - [[Changes 2021-devon]] (2021-03-03)
 - [[Changes 2021-cayambe]] (2021-02-15)
 - [[Changes 2021-balletto]] (2021-01-28)
