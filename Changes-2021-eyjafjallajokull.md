@@ -23,7 +23,7 @@ Due to the eruption on Reykjanes we have overhauled the support for volcanic dis
 
 ## Dust Forecasts
 
-The variable `total_dust_concentration_in_air` has been renamed to `mass_concentration_of_dust_in_air` for consistency with the volcanism variables `mass_concentration_of_volcanic_ash_air` and `mass_concentration_sulfor_dioxide_in_air` among others.
+The variable `total_dust_concentration_in_air` has been renamed to `mass_concentration_of_dust_in_air` for consistency with the volcanism variables `mass_concentration_of_volcanic_ash_in_air` and `mass_concentration_sulfur_dioxide_in_air` among others.
 
 We have also made propagation of dust state work so dust clouds can develop over multiple model runs instead of appearing to start with clear skies every 6 hours.
 
@@ -32,4 +32,4 @@ Finally the old dust plots have been ported to the new plotting server now that 
 
 ## Observation Imports
 
-Observations from the Icelandic Road Authority are now imported much more rapidly. They are made on 10 minute intervals so this is quite useful.
+Observations from Vegagerðin (Icelandic Road Authority), which are collected every 10 minutes, are now available in the system shortly after they are made (usually with less than 20 minute delay), instead of being updated once per hour.
