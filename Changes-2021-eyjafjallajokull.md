@@ -18,7 +18,7 @@ We have updated the WRF model from v3.9.1 to v4.1.2 to enable the dust and volca
 
 ## Volcanic Emissions
 
-Due to the eruption on Reykjanes we have overhauled the support for volcanic dispersion forecasts including propagation of SO2 and volcanic ash in atmosphere between runs. The volcanism plots have been significantly improved and all of this has been deployed on [gos.belgingur.is](https://gos.belgingur.is/)
+Due to the eruption on Reykjanes we have overhauled the support for volcanic dispersion forecasts including propagation of SO2 and volcanic ash in atmosphere between runs. The volcanism plots have been significantly improved and all of this has been deployed on [gos.belgingur.is](https://gos.belgingur.is/).
 
 
 ## Dust Forecasts
