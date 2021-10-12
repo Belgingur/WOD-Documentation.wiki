@@ -17,16 +17,16 @@ The QC (currently) vary from -50 to +40. -50 means the observations failed range
 
 ### Observation QC Filtering 
 
-The Observation APIs will now not return observations which have failed the QC check, meaning that their QC scores are below a fixed threshold. The determination is made on a per-value basis rather than rejecting the entire time-step.
+[Observation APIs](https://wod.belgingur.is/api/v2/ui/#/observations) will now not return observations which have failed the QC check, meaning that their QC scores are below a fixed threshold. The determination is made on a per-value basis rather than rejecting the entire time-step.
 
 ### Returning QC Scores
 
-Observation APIs now optionally return QC scores of the observations. Where available, the scores are requested as a separate variable, named `qc_{variable_name}`.
+[Observation APIs](https://wod.belgingur.is/api/v2/ui/#/observations) now optionally return QC scores of the observations. Where available, the scores are requested as a separate variable, named `qc_{variable_name}`.
 
 
 ## Streaming-CVS Observation API
 
-The Multi-point Observation API can return 3 types of responses:
+The [Multi-point Observation API](https://wod.belgingur.is/api/v2/ui/#/observations/post_observation_data__fmt_) can return 3 types of responses:
 - `.json` a significant amount lot of meta-data
 - `.csv` with a single header line
 - `.ext.csv` with all the meta-data from the JSON response encoded into `#`-commented header lines followed by CSV data.
