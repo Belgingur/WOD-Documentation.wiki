@@ -5,10 +5,30 @@ See also:
 - [API Documentation and UI](https://wod.belgingur.is/api/v2/ui/)
 - [[WOD API Change Logs]] for other releases
 
-## Returning quality-controled observations
+## The Long Silence
 
-Observations APIs will now return observations that have been quality controlled by Belgingur (where applied). 
+We have not issued these change notifications for a good while now since we have been hard at work on changes which are not externally visible. We have updated the weather models, moved to new hardware in a more reliable data centre, added (3D) assimilation of observations into the initial state of the weather models and various other improvements preparing for more visible changes.
 
-## Returning Quality Control scores
+## Observation Quality Control (QC)
 
-Observation APIs now allow to request quality control scores of the observations. The scores are requested as a separate variable, named `qc_{variable_name}`. The returned scores vary from -50 to +40. -50 means the observations failed range test and aren't credible. Higher negative values or 0 mean passed range test but failed other tests. 0 is also the score when the accompanying value is null. Wind speed, pressure and temperature variables can get the maximum score of +40, while the other variables can get the maximum of +30. In the case of MADIS provider, the scores are imported from the provider and range from -9 to +31. For details about variables that undergo quality control, see [Observation API variables documentation](https://wod.belgingur.is/api/v2/ui/#/observations/get_observation_data__station__vars__vars__dates__start_date___end_date__data__fmt_).
+Belgingur now applies automatic quality-control processes to observations which don't already come with QC scores. There are value-range tests applied soon after observations are imported and change-over-time tests applied somewhat later. The details are still being tuned.
+
+The QC (currently) vary from -50 to +40. -50 means the observations failed range test and aren't credible. Higher negative values or 0 mean passed range test but failed other tests or . 0 is also the score for missing values. Wind speed, pressure and temperature variables can get the maximum score of +40, while the other variables can get the maximum of +30. In the case of MADIS provider, the scores are imported from the provider and range from -9 to +31. For details about variables that undergo quality control, see [Observation API variables documentation](https://wod.belgingur.is/api/v2/ui/#/observations/get_observation_data__station__vars__vars__dates__start_date___end_date__data__fmt_).
+
+### Observation QC Filtering 
+
+The Observation APIs will now not return observations which have failed the QC check, meaning that their QC scores are below a fixed threshold. The determination is made on a per-value basis rather than rejecting the entire time-step.
+
+### Returning QC Scores
+
+Observation APIs now optionally return QC scores of the observations. Where available, the scores are requested as a separate variable, named `qc_{variable_name}`.
+
+
+## Streaming-CVS Observation API
+
+The Multi-point Observation API can return 3 types of responses:
+- `.json` a significant amount lot of meta-data
+- `.csv` with a single header line
+- `.ext.csv` with all the meta-data from the JSON response encoded into `#`-commented header lines followed by CSV data.
+
+Both of the `.csv` data formats will now stream the response so they start returning data sooner and can return much larger data-sets without running out of memory. A streaming client can be writing the first rows to disk while data is still being read from our databases. We have also simplified the `.ext.csv` data somewhat but the exact same values are there.
