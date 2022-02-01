@@ -27,7 +27,7 @@ The WOD system is built around a database, large file systems, the WRF-Chem
 weather model and it’s utilities, as well as several services developed by Belgingur.
 The building blocks are:
 
-An **[API](https://wod-uneca.belgingur.is/api/v2/ui/)** that communicates with external systems. Most notably it:
+An **[API](https://wod.belgingur.is/api/v2/ui/)** that communicates with external systems. Most notably it:
 - Delivers job meta-data from the database.
 - Delivers weather plots from the file-system.
 - Delivers model output files from the file-system.
