@@ -1,3 +1,26 @@
+# Table of Contents
+
+- [Overview](#overview)
+    - [API Updates](#api-updates)
+    - [Contacting Belgingur](#contacting-belgingur)
+- [Accessing the APIs](#accessing-the-apis)
+    - [Authentication](#authentication)
+    - [Tracing and Debugging](#tracing-and-debugging)
+    - [Rate Limiting](#rate-limiting)
+- [Point-Forecast APIs](#point-forecast-apis)
+    - [Forecast Types and references](#forecast-types-and-references)
+    - [Forecast Domains](#forecast-domains)
+    - [Forecast Response meta-data](#forecast-response-meta-data)
+    - [WOD Variables](#wod-variables)
+    - [Multi-point requests](#multi-point-requests)
+    - [Point-Plotting APIs](#point-plotting-apis)
+- [Observation APIs](#observation-apis)
+- [Meta-data APIs](#meta-data-apis)
+- [Data Archives](#data-archives)
+    - [Archive Metadata](#archive-metadata)
+    - [Retrieve Weather Archive Data](#retrieve-weather-archive-data)
+    - [Retrieve Weather Archive Data (CSV Format)](#retrieve-weather-archive-data-csv-format)
+
 # Overview
 
 The Weather On Demand (WOD) System, supported by [Belgingur ehf](https://belgingur.eu/), comes with a set of APIs suitable for many different applications and integrators. 
@@ -526,3 +549,148 @@ $ curl https://wod.belgingur.is/api/v2/meta/schedule/natlantic-10-2/jobs?page_li
 ```
 
 If you don't use `jq` to extract particular fields then there is a lot of additional information returned about each schedule and job.
+
+
+
+
+# Data Archives
+
+The **Data Archives** endpoints provide access to historical weather data. These endpoints allow you to retrieve weather information for specific locations, time ranges, and variables from archived datasets. This is particularly useful for research, historical comparisons, or analysis of past weather patterns.
+
+## Archive Metadata
+
+The **Archive Metadata** endpoint provides information about the available weather data archives. This includes the variables available in each archive and the time ranges they cover. This is typically the first endpoint you’ll interact with when trying to retrieve archived weather data.
+
+### Endpoint
+`GET /data/archive/meta`
+
+### Description
+- **Purpose**: Retrieve metadata for available weather archives.
+- **Response**: Returns a list of archives with descriptions, available variables, and the time ranges they cover.
+
+### Example Request
+```bash
+curl https://wod.belgingur.is/api/v2/data/archive/meta
+```
+
+### Example Response
+```json
+{
+    "archive": [
+      {
+        "ref": "carra",
+        "description": "The Belgingur-CARRA archive is a sub-set of the C3S Arctic Regional Reanalysis (CARRA) dataset, containing three-hourly short term forecasts of various surface meteorological variables at 2.5 km horizontal resolution. For more information on the full CARRA dataset see https://doi.org/10.24381/cds.713858f6",
+        "variables": [
+          "XLAT",
+          "XLONG",
+          "wind_from_direction_at_10m_agl",
+          "wind_speed_at_10m_agl",
+          "relative_humidity_at_2m_agl",
+          "specific_humidity_at_2m_agl",
+          "air_temperature_at_2m_agl"
+        ],
+        "times": {
+          "start": "1991-01-01T00:00:00",
+          "end": "2023-12-31T21:00:00",
+          "interval": "3h"
+        }
+      },
+      {
+        "ref": "icebox",
+        "description": "Within the framework of the Icebox (https://www.statnett.no/en/about-statnett/innovation-and-technology-development/our-prioritised-projects/icebox/) research project, led by Statnett in Norway, a one-hourly data set of weather in Iceland has been created. The data span from September 1990 to near-present and are created by dynamically downscaling the ERA5 re-analysis data using the WRF-Chem atmospheric model, run at 2 km horizontal resolution.",
+        "variables": [
+          "XLAT",
+          "XLONG",
+          "air_apparent_temperature_at_2m_agl",
+          "air_temperature_at_2m_agl",
+          "cloud_area_fraction"
+        ],
+        "times": {
+          "start": "1990-09-01T00:00:00",
+          "end": "2024-04-02T00:00:00",
+          "interval": "1h"
+        }
+      }
+    ]
+}
+```
+
+---
+
+## Retrieve Weather Archive Data
+
+The **Retrieve Weather Archive Data** endpoint allows you to fetch historical weather data for a specific geographical location (latitude/longitude), time range, and weather variables. You can choose the format in which the data is returned, such as JSON or CSV.
+
+### Endpoint
+`GET /data/archive/{archive}/latlon/{lat},{lon}/vars/{vars}/dates/{start_date},{end_date}.{pf_fmt}`
+
+### Parameters:
+- **archive**: The name of the archive (e.g., `carra`).
+- **lat**: The latitude of the location you want weather data for.
+- **lon**: The longitude of the location you want weather data for.
+- **vars**: Comma-separated list of variables to retrieve (e.g., `air_temperature_at_2m_agl,wind_speed_at_10m_agl`).
+- **start_date**: The start date of the data (in ISO-8601 format).
+- **end_date**: The end date of the data (in ISO-8601 format).
+- **pf_fmt**: The format of the response (e.g., `json`, `csv`).
+
+### Example Request (JSON Format)
+```bash
+curl https://wod.belgingur.is/api/v2/data/archive/icebox/latlon/64.1578,-21.8648/vars/air_temperature_at_2m_agl,wind_speed_at_10m_agl/dates/2020-10-01,2020-10-02.json
+```
+
+### Example Response (JSON Format)
+```json
+{
+    "archive": "icebox",
+    "lat": 64.1578,
+    "lon": -21.8648,
+    "data": {
+      "air_temperature_at_2m_agl": [
+        3.18,
+        3.35,
+        3.33,
+        3.37,
+        3.89,
+        3.59
+      ],
+      "wind_speed_at_10m_agl": [
+        6.16,
+        6.01,
+        6.39,
+        7.37,
+        7.03,
+        7.48
+      ]
+    },
+    "time": [
+      "2020-10-01T00:00:00+00:00",
+      "2020-10-01T01:00:00+00:00",
+      "2020-10-01T02:00:00+00:00",
+      "2020-10-01T03:00:00+00:00",
+      "2020-10-01T04:00:00+00:00",
+      "2020-10-01T05:00:00+00:00"
+    ]
+}
+```
+
+---
+
+## Retrieve Weather Archive Data (CSV Format)
+
+You can also request archived data in CSV format by changing the response format from `.json` to `.csv`.
+
+### Example Request (CSV Format)
+```bash
+curl https://wod.belgingur.is/api/v2/data/archive/icebox/latlon/64.1578,-21.8648/vars/air_temperature_at_2m_agl,wind_speed_at_10m_agl/dates/2020-10-01,2020-10-02.csv
+```
+
+### Example Response (CSV Format)
+```
+time,air_temperature_at_2m_agl,wind_speed_at_10m_agl
+2020-10-01T00:00:00,3.18,6.16
+2020-10-01T01:00:00,3.35,6.01
+2020-10-01T02:00:00,3.33,6.39
+2020-10-01T03:00:00,3.37,7.37
+2020-10-01T04:00:00,3.89,7.03
+2020-10-01T05:00:00,3.59,7.48
+```
