@@ -1,3 +1,5 @@
+## _**This page needs update and some information may not be valid**_
+
 The [Belgingur](http://belgingur.eu) forecasting system is called Weather On Demand, or WOD for short. It is built around the [WRF-Chem atmospheric model](http://ruc.noaa.gov/wrf/WG11), with a number of in-house customizations. Initial and boundary data are taken from the [Global Forecasting System (GFS)](http://www.emc.ncep.noaa.gov/index.php?branch=GFS) operated by the [National Oceanic and Atmospheric Administration (NOAA)](http://www.noaa.gov) in USA. Operational forecasts use cycling of a number of parameters, mainly deep soil and surface fields. This is done to minimize spin-up effects and to ensure proper book-keeping of hydrological fields such as snow accumulation and runoff, as well as the constituents of various chemical parameters.
 
 The WOD system can be used to create conventional short- to medium-range weather forecasts for any location on the globe. The WOD system can also be used for air quality purposes (e.g. dispersion forecasts from volcanic eruptions) and as a tool to provide input to other modelling systems, such as hydrological models. A
