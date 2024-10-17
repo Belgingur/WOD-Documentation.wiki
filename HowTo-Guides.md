@@ -1,3 +1,5 @@
+##  _**This page is outdated and needs review. Do not read through or refer to it**_
+
 # Database HowTo Guides
 
 ## HowTo connect to the Troupe Database
