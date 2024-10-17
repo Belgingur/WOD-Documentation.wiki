@@ -34,9 +34,9 @@ The primary WOD API server hosted by Belgingur is **[wod.belgingur.is](https://w
 
 The WOD System is usually updated every 2-3 weeks and the hosted API server is then updated with the new version. At customer premises, the update schedule depends on the agreement in place with Belgingur.
 
-WOD Versions are named by the year and then a code-name for the release chosen so that alphabetic and chronological orderings are the same, for example `2019-lhotse`(current release) and `2019-marmalada` (next release).
+WOD Versions are named by the year and then major and minor version number, following calendar versioning rules.
 
-There are [[WOD API Change Logs]] where those changes in each release which are of interest to integrators are listed. This includes **breaking changes** as well as **deprecations** which will result in breaking changes later, so it is worth scanning through with each release. A notification is sent out on the [WOD API Operations](https://groups.google.com/forum/#!forum/wod-operations) list when an update is made.
+Changelog of each release is described within release notes.
 
 
 ### Contacting Belgingur
