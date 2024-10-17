@@ -1,3 +1,5 @@
+### _**This page is outdated and needs review. Do not read through or refer to it**_
+
 There are two WOD databases, named `troupe` and `truthy`. This document details the `troupe` database, which you can [connect to as described in the HowTo document](HowTo-Guides#howto-connect-to-the-troupe-database). That document also shows a number of useful SQL commands.
 
 The main database tables are depicted in Figure 3, a more detailed meaning of
